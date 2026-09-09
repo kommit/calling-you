@@ -1,0 +1,220 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://novel-gamify.local/game-ir.schema.json",
+  "title": "GameIR",
+  "type": "object",
+  "required": ["id", "title", "player", "start", "scenes", "endings"],
+  "additionalProperties": true,
+  "properties": {
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "subtitle": { "type": "string" },
+    "player": { "type": "string" },
+    "bible": { "type": "string" },
+    "start": { "type": "string" },
+    "playable_sections": {
+      "type": "array",
+      "items": { "type": "integer" }
+    },
+    "scenes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/definitions/scene" }
+    },
+    "endings": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/definitions/ending" }
+    }
+  },
+  "definitions": {
+    "scene": {
+      "type": "object",
+      "required": ["id", "location"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string" },
+        "location": { "type": "string" },
+        "title": { "type": "string" },
+        "objective": { "type": "string" },
+        "spawn": { "$ref": "#/definitions/point" },
+        "entry": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/event" }
+        },
+        "hotspots": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/hotspot" }
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "hotspot": {
+      "type": "object",
+      "required": ["id", "label", "x", "y"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "kind": { "enum": ["object", "npc", "exit"] },
+        "once": { "type": "boolean" },
+        "requireFlags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "hideIfFlags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "to": { "type": "string" },
+        "events": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/event" }
+        }
+      }
+    },
+    "ending": {
+      "type": "object",
+      "required": ["type", "title", "text"],
+      "additionalProperties": true,
+      "properties": {
+        "type": { "enum": ["bad", "chapter", "good"] },
+        "title": { "type": "string" },
+        "text": { "type": "string" }
+      }
+    },
+    "event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "text"],
+          "properties": {
+            "type": { "const": "narration" },
+            "text": { "type": "string" },
+            "source_id": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "speaker", "text"],
+          "properties": {
+            "type": { "const": "dialogue" },
+            "speaker": { "type": "string" },
+            "text": { "type": "string" },
+            "source_id": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "options"],
+          "properties": {
+            "type": { "const": "choice" },
+            "prompt": { "type": "string" },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["text", "events"],
+                "properties": {
+                  "text": { "type": "string" },
+                  "events": {
+                    "type": "array",
+                    "items": { "$ref": "#/definitions/event" }
+                  }
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "flag"],
+          "properties": {
+            "type": { "const": "set_flag" },
+            "flag": { "type": "string" },
+            "value": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "scene"],
+          "properties": {
+            "type": { "const": "goto" },
+            "scene": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "id"],
+          "properties": {
+            "type": { "const": "ending" },
+            "id": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "phone_ring" },
+            "from": { "type": "string" },
+            "ringtone": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "speaker", "text"],
+          "properties": {
+            "type": { "const": "phone_talk" },
+            "speaker": { "type": "string" },
+            "text": { "type": "string" },
+            "lag": { "type": "string" },
+            "source_id": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "phone_hang" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "checkpoint" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "text"],
+          "properties": {
+            "type": { "const": "objective" },
+            "text": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

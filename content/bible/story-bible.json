@@ -1,0 +1,210 @@
+{
+  "title": "只有你听到——calling you",
+  "author": "乙一",
+  "player": "ryoko",
+  "characters": [
+    {
+      "id": "ryoko",
+      "name": "凉子",
+      "role": "player",
+      "appearance": "高一女生，怕冷，书包上挂着龙猫钥匙扣，偶尔为暗疮烦恼。",
+      "personality": "口齿笨拙，把社交辞令当真，因此不敢与人亲近；内心极度渴望被接通。",
+      "color": "#c9a4b0",
+      "relationships": [
+        { "id": "shinya", "relation": "脑内电话接通的知己" },
+        { "id": "yumi", "relation": "自己的未来（第5节才揭晓）" },
+        { "id": "mother", "relation": "兼职很晚回家的母亲" }
+      ]
+    },
+    {
+      "id": "shinya",
+      "name": "野崎真也",
+      "role": "phone",
+      "appearance": "17岁男生，比凉子大一岁，驾驶证照片拍得很丑。常在附近垃圾站坐着。",
+      "personality": "自称内向，电话里却健谈温柔。和凉子一样没有能亲密谈心的朋友。",
+      "color": "#7a9bb8",
+      "relationships": [
+        { "id": "ryoko", "relation": "脑内电话的另一端" }
+      ]
+    },
+    {
+      "id": "yumi",
+      "name": "由美",
+      "role": "phone",
+      "spoiler": true,
+      "appearance": "听起来像20岁的大学生，独居，声音温柔沉着，凉子觉得似曾相识。",
+      "personality": "成熟宽厚，不拿别人的失败当笑柄。谎称只有数日时差。",
+      "color": "#d4c4a0",
+      "relationships": [
+        { "id": "ryoko", "relation": "几年后的凉子本人；第5节报上这个假名" }
+      ]
+    },
+    {
+      "id": "mother",
+      "name": "母亲",
+      "role": "npc",
+      "appearance": "做兼职，经常很晚回家。",
+      "personality": "关心女儿起居，并不知道脑内手机。",
+      "color": "#8a7a70",
+      "relationships": [
+        { "id": "ryoko", "relation": "女儿" }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "classroom",
+      "name": "教室",
+      "section": 1,
+      "description": "休息时间最难熬的地方。同学围成圈，凉子被留在圈外。",
+      "connected_to": ["library"],
+      "palette": { "floor": "#4a5344", "wall": "#2a3128", "accent": "#8b9a6e" }
+    },
+    {
+      "id": "library",
+      "name": "图书馆",
+      "section": 1,
+      "description": "冬天有暖气的安静角落，学校里唯一能容纳她的地方。",
+      "connected_to": ["classroom"],
+      "palette": { "floor": "#5c4a3a", "wall": "#3a2e26", "accent": "#c4a574" }
+    },
+    {
+      "id": "ryoko_room",
+      "name": "凉子的房间",
+      "section": 1,
+      "description": "独生女的房间。桌上有手机宣传单，墙上有钟。",
+      "connected_to": ["home_living"],
+      "palette": { "floor": "#3d4450", "wall": "#2b3038", "accent": "#9bb0c4" }
+    },
+    {
+      "id": "bus",
+      "name": "回家的巴士",
+      "section": 1,
+      "description": "车窗蒙着白雾。乘客只有凉子、前座男生、抱购物袋的阿姨和司机。",
+      "connected_to": ["home_living"],
+      "palette": { "floor": "#5a5348", "wall": "#3f3a34", "accent": "#cfc6b4" }
+    },
+    {
+      "id": "home_living",
+      "name": "家中客厅",
+      "section": 2,
+      "description": "无人的家，被炉和咖啡。父母很晚才回。",
+      "connected_to": ["ryoko_room", "convenience_store"],
+      "palette": { "floor": "#5a4034", "wall": "#3a2a22", "accent": "#e0a060" }
+    },
+    {
+      "id": "convenience_store",
+      "name": "便利店",
+      "section": 2,
+      "description": "夜里被日光灯照得很亮，杂志架上有刚上市的周刊少年星期天。",
+      "connected_to": ["home_living"],
+      "palette": { "floor": "#4a5560", "wall": "#243038", "accent": "#f0e8a0" }
+    },
+    {
+      "id": "airport_stop",
+      "name": "机场巴士站",
+      "section": 4,
+      "description": "第3–4节。几年里最冷的一天，失控的黑色小车冲向人行道。",
+      "connected_to": ["hospital"],
+      "palette": { "floor": "#4a4e52", "wall": "#2c3034", "accent": "#c8c2b4" }
+    },
+    {
+      "id": "hospital",
+      "name": "医院废弃走廊",
+      "section": 4,
+      "description": "第4节。日光灯坏了，积灰的沙发，凉子在这里对一小时前的真也说话。",
+      "connected_to": ["airport_stop"],
+      "palette": { "floor": "#3a4044", "wall": "#262a2c", "accent": "#6a8a7a" }
+    },
+    {
+      "id": "junkyard",
+      "name": "雪中垃圾站",
+      "section": 5,
+      "description": "第5节。真也常坐的空地。锈柜密码 445，里面是约定好的录音机。",
+      "connected_to": [],
+      "palette": { "floor": "#6a7380", "wall": "#3a424c", "accent": "#d8e4f0" }
+    }
+  ],
+  "items": [
+    { "id": "mind_phone", "name": "白色脑内手机", "section": 1, "description": "凉子幻想出来的陶瓷般光滑的白机，液晶钟、绿灯、巴格达咖啡屋铃声。" },
+    { "id": "flyers", "name": "手机宣传单", "section": 1, "description": "从电器店拿回来的新机型介绍。" },
+    { "id": "watch", "name": "手表", "section": 1, "description": "凉子忘了戴；她开始用脑内手机看时间。" },
+    { "id": "shonen_sunday", "name": "周刊少年星期天", "section": 2, "description": "新一期。第149页与第355页用来互证存在。" },
+    { "id": "totoro_keychain", "name": "龙猫钥匙扣", "section": 1, "description": "挂在书包上。第4节真也靠它认出真正的凉子。" },
+    { "id": "purple_coat", "name": "淡紫色外套", "section": 4, "description": "巴士邻座女孩的衣服。凉子撒谎说那就是自己。" },
+    { "id": "recorder", "name": "轻巧型录音机", "section": 5, "description": "真也记得约定，放在密码柜里。" },
+    { "id": "lock_445", "name": "密码锁 445", "section": 4, "description": "真也临终说出的保险柜号码。" }
+  ],
+  "timeline": [
+    { "id": "t1_classroom", "section": 1, "summary": "高一教室里没有手机、没有朋友的凉子。" },
+    { "id": "t1_library", "section": 1, "summary": "午休在图书馆想象一部属于自己的白色手机。" },
+    { "id": "t1_room", "section": 1, "summary": "把手机想得越来越真：液晶钟、绿灯、Calling You。" },
+    { "id": "t1_morning", "section": 1, "summary": "一月早晨在现实里找幻想的手机；墙上的钟与脑内钟同时指向 8:12。" },
+    { "id": "t1_bus_ring", "section": 1, "summary": "放学巴士上，脑内手机响起只有她听得见的电影旋律。" },
+    { "id": "t2_shinya", "section": 2, "summary": "接通野崎真也，吓得挂断，下车后再接通。" },
+    { "id": "t2_yumi", "section": 2, "summary": "乱拨号打通由美；得知规则与时差，学会用杂志互证。" },
+    { "id": "t2_proof", "section": 2, "summary": "便利店用少年星期天互证对方是真人，开始频繁通话。" },
+    { "id": "t3_bond", "section": 3, "summary": "几乎全天连线。决定见面。真也买机票。" },
+    { "id": "t3_real_phone", "section": 3, "summary": "用家里的实体电话互证；发现由美说的「简单方法」。" },
+    { "id": "t4_crash", "section": 4, "summary": "机场巴士站，真也推开凉子，自己被车撞死。留下 445。" },
+    { "id": "t4_hospital", "section": 4, "summary": "凉子对一小时前的真也撒谎（淡紫色外套），他仍凭钥匙扣认出她并赴死。" },
+    { "id": "t5_junkyard", "section": 5, "summary": "葬礼后打开 445，取出录音机。" },
+    { "id": "t5_yumi", "section": 5, "summary": "数年后，大学里的凉子接起初响的脑内电话，报上假名由美。" }
+  ],
+  "phone_rules": [
+    "只有心中想着要说的话才会传到对方；真实开口周围的空气振动传不过去。",
+    "旁人完全听不见脑内电话，也不知道你在通话。",
+    "号码通常隐藏，没有电话本，打给陌生人只能靠偶然。",
+    "打不通现实世界的 117、问询时间、警署、消防署等号码。",
+    "两端可能有固定时差；真也约晚/早 60 分钟，由美声称数日（实际是数年）。",
+    "重拨可以再打给刚刚挂断的人。"
+  ],
+  "secrets": [
+    {
+      "id": "yumi_is_ryoko",
+      "spoiler": true,
+      "reveal_section": 5,
+      "text": "由美是数年后的凉子。她对过去的自己报上假名，并谎称只有数日时差。"
+    }
+  ],
+  "source_excerpts": [
+    { "id": "s1_no_phone", "section": 1, "text": "我恐怕是这学校里唯一一个没有手机的高中女生了。而且，我没唱过卡拉O.K.，也没拍过贴纸照，连我自己都觉得我这样的人真是罕见极了。" },
+    { "id": "s1_circle", "section": 1, "text": "教室里所有人都通过手机网络互相联系着，而我却被摒之于外，好像大家正手拉手围成一个圈在开心笑，只有我在圈外，无聊地踢踢小石头。" },
+    { "id": "s1_hair", "section": 1, "text": "“你这个发型可真漂亮啊！”小学时，短发的我曾被一个女孩称赞……升上中学以后，我才知道，她的话只不过是奉承话。" },
+    { "id": "s1_break", "section": 1, "text": "最难熬的是休息时间，同学成群凑在一起嘻哈玩笑，而只有我一个继续呆坐在椅子上。教室里闹得越欢乐，我越不是味儿，只觉得自己周围的空间被割离，充斥着正在膨胀的孤独感。" },
+    { "id": "s1_library", "section": 1, "text": "午休的时候，我经常待在图书馆，因为教室里没有我可以容身的地方，整个学校只有图书馆才能容纳我。" },
+    { "id": "s1_heater", "section": 1, "text": "管内很安静，空调设施齐备，如今是冬天，暖气从墙壁旁的暖炉里冒出来，对于怕冷又容易感冒的我而言，可真是该感激流涕了。" },
+    { "id": "s1_imagine_white", "section": 1, "text": "那天，我伏案闭上眼睛，突然想到了手机。白色的就很不错，摸上去滑溜溜的更好。" },
+    { "id": "s1_flyers", "section": 1, "text": "途经电器商店的话，就拿几张手机的宣传单。在巴士上出神地看着。" },
+    { "id": "s1_phone_detail", "section": 1, "text": "在我想象的领域里，这支手机的小巧，荧幕有液晶时钟显示，内置绿灯……影片《巴格达咖啡屋》里那首动听的曲子就很不错。" },
+    { "id": "s1_only_mine", "section": 1, "text": "我一想到他不属于其他人，而是惟我独有的手机时就快乐透了。" },
+    { "id": "s1_morning_search", "section": 1, "text": "“我的手机放到哪里去了？”我怎么也找不到……刚刚在被窝里做的梦现在变成一片片零散的薄雾。" },
+    { "id": "s1_mother_phone", "section": 1, "text": "“你什么时候有手机了？”母亲那奇怪的嗓音“砰”的一声敲醒了我迷糊的意识。" },
+    { "id": "s1_watch", "section": 1, "text": "“凉子啊，你今天忘了戴手表上学吧！”……虽然没有手表，但我看到了脑海里的手机，无意识地通过那液晶时钟来看时间。" },
+    { "id": "s1_clock_match", "section": 1, "text": "我看了一下脑里手机的液晶钟表，此刻是八时十二分。我又看了一眼挂在墙上实实在在的钟……刚好指向八时十二分。" },
+    { "id": "s1_bus_other", "section": 1, "text": "放学回家途中，巴士上有手机响了，使闹钟般的铃声。坐在我前面的男生慌忙翻着袋子，关掉吵遍车厢的电子铃声。" },
+    { "id": "s1_driver", "section": 1, "text": "“为免给乘客造成不便，请尽量避免在车内使用手提电话。”" },
+    { "id": "s1_ringtone", "section": 1, "text": "正闹着的铃声跟刚刚的不同，这一回是和弦的旋律，是似曾相识的电影曲子，那声音竟与我想象过的来电铃声不谋而合。" },
+    { "id": "s1_ring_in_brain", "section": 1, "text": "那支由我幻想出来的白色手机竟然受到电波。此刻正在我的大脑里奏响铃声，告诉我有来电！" },
+    { "id": "s2_terror", "section": 2, "text": "近乎恐怖的感觉袭遍全身，这事是不可能的！一定是什么地方出了问题！" },
+    { "id": "s2_cannot_abandon", "section": 2, "text": "我虽然感到恐惧，却也不能把手机抛弃。因为对我而言，我脑里的电话比任何事物都要真，都要美。" },
+    { "id": "s2_hello", "section": 2, "text": "“……喂喂？”" },
+    { "id": "s2_connected", "section": 2, "text": "“啊！这个……”是一把年轻男性的声音……“真的接通了”" },
+    { "id": "s2_dont_hang", "section": 2, "text": "“请不要挂电话！或许你在惊恐这突如其来的事，可这绝不是恶作剧电话来的！”" },
+    { "id": "s2_same", "section": 2, "text": "“……我不知道说什么好，我现在是用脑里的电话在跟你说话……”“我也一样啊，用脑里的电话在说话。”" },
+    { "id": "s2_nozaki", "section": 2, "text": "他自称是野崎真也，跟我一样，也是每天在脑子里思考手机的事。" },
+    { "id": "s2_empty_house", "section": 2, "text": "挂掉脑里的电话，踏进家门，无人的家一片寂静，黑暗似是一头怪兽猛然扑过来。" },
+    { "id": "s2_doubt", "section": 2, "text": "是否真有其人呢？一定是我过于渴望有个说话的伴儿，于是无意中虚构出一个人来。" },
+    { "id": "s2_117", "section": 2, "text": "“这个号码目前尚未有用户登记……”" },
+    { "id": "s2_yumi_hi", "section": 2, "text": "“噢，是凉子吗？我叫由美，是大学生。呀，你好象很困惑呀，是不是还没适应用大脑的电话讲话呀？”" },
+    { "id": "s2_rules", "section": 2, "text": "例如我真实地开口说的话，不管声音有多大，周围空气震动所产生的声音是传不到大脑电话那边的。至于使用大脑电话时，只有心中想着要说的话，说话才能传递给对方。" },
+    { "id": "s2_hidden", "section": 2, "text": "“电话号码总是被设定在隐藏状态，即使改变了设定画面，功能也改变不了。”" },
+    { "id": "s2_lag", "section": 2, "text": "“有时候电话这头和那头会出现时差。”……相对于我现在的时间，由美似乎是在数日后的未来世界里跟我说话的。" },
+    { "id": "s2_method", "section": 2, "text": "让对方去查自己根本不可能知道的事，然后对照答案，根据对方答案的正确与否，就能判断对方是否真的存在。" },
+    { "id": "s2_watches", "section": 2, "text": "“现在我的手表指向7点整。”“我这边是8点。”" },
+    { "id": "s2_sunday", "section": 2, "text": "“那我问你，本周《少年星期天》第149页上刊登着什么漫画？”" },
+    { "id": "s2_real", "section": 2, "text": "真也确是一个活脱脱的人！他正活在这个世界的某个地方！" },
+    { "id": "s2_laugh", "section": 2, "text": "一脱口说出不知所谓的话，我们就笑个没完，脑海里就一直萦绕着两人的笑声。" },
+    { "id": "s2_look_forward", "section": 2, "text": "此后，真也经常给我打电话……每逢课间休息，我独自在教室凝视着大家开心地喧闹时，就热切期待大脑里奏响那熟悉的旋律。" }
+  ]
+}

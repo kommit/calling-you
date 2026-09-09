@@ -1,0 +1,144 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://novel-gamify.local/story-bible.schema.json",
+  "title": "StoryBible",
+  "type": "object",
+  "required": [
+    "title",
+    "author",
+    "player",
+    "characters",
+    "locations",
+    "items",
+    "timeline",
+    "phone_rules",
+    "secrets",
+    "source_excerpts"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "title": { "type": "string" },
+    "author": { "type": "string" },
+    "player": { "type": "string" },
+    "characters": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/character" }
+    },
+    "locations": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/location" }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/item" }
+    },
+    "timeline": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/beat" }
+    },
+    "phone_rules": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "secrets": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/secret" }
+    },
+    "source_excerpts": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/excerpt" }
+    }
+  },
+  "definitions": {
+    "character": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "appearance": { "type": "string" },
+        "personality": { "type": "string" },
+        "color": { "type": "string" },
+        "spoiler": { "type": "boolean" },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "relation"],
+            "properties": {
+              "id": { "type": "string" },
+              "relation": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "section": { "type": "integer" },
+        "connected_to": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "palette": {
+          "type": "object",
+          "properties": {
+            "floor": { "type": "string" },
+            "wall": { "type": "string" },
+            "accent": { "type": "string" }
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "section": { "type": "integer" }
+      }
+    },
+    "beat": {
+      "type": "object",
+      "required": ["id", "section", "summary"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string" },
+        "section": { "type": "integer" },
+        "summary": { "type": "string" }
+      }
+    },
+    "secret": {
+      "type": "object",
+      "required": ["id", "text", "reveal_section"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string" },
+        "text": { "type": "string" },
+        "reveal_section": { "type": "integer" },
+        "spoiler": { "type": "boolean" }
+      }
+    },
+    "excerpt": {
+      "type": "object",
+      "required": ["id", "section", "text"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string" },
+        "section": { "type": "integer" },
+        "text": { "type": "string" }
+      }
+    }
+  }
+}
