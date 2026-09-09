@@ -1,4 +1,4 @@
-# 02 · 编剧 → 可玩 IR（本轮只输出第 1–2 节）
+# 02 · 编剧 → 可玩 IR
 
 把 story bible + 原文转成引擎可跑的 `content/game/ch12.json`。
 
@@ -12,9 +12,9 @@
 
 `content/game/ch12.json`
 
-`playable_sections` 必须是 `[1, 2]`。
+`playable_sections` 必须是 `[1, 2, 3, 4, 5]`。
 
-## 本轮要覆盖的主线
+## 主线（五节都要）
 
 1. 教室孤独 → 图书馆想象白色手机 → 房间里把手机想清楚（巴格达咖啡屋铃声、液晶钟）
 2. 一月早晨找手机、母亲、「虚构的钟」与墙上的钟同时指向 8:12
@@ -22,37 +22,32 @@
 4. 接听真也 → 吓得挂断 → 下车后再接通，走路回家
 5. 家里怀疑对方是幻想 → 乱拨号打不通 117 → 接通由美，听规则与时差
 6. 真也再打来，约 1 小时时差 → 便利店用《少年星期天》互证
-7. 节末停在「开始频繁通话 / 期待来电」，**不赴约、不车祸、不揭由美身份**
+7. 频繁通话 → 决定见面 → 实体电话（脚趾、简单方法）→ 由美说「明天要加油」
+8. 机场巴士（紫衣女孩、堵车、时差）→ 下车 → 车祸，真也留下 445
+9. 医院废弃走廊：对一小时前的真也说话；撒谎或坦白都折回主线
+10. 龙猫钥匙扣识破谎言 → 真也仍赴死
+11. 雪中垃圾站打开 445，取出录音机；质问由美的时差
+12. 数年后洗碗时接听，报上假名，终章揭晓
 
 ## 软分支（foldback）
 
-- **Bad Ending（必须有）**：巴士上永远不接脑内来电 → `endings.refuse_call`
-- 挂断后再接通 / 追问是不是幻觉：多两句后折回主线
-- 便利店拒绝互证：短犹豫后仍折回主线（本轮不要第二个 Bad Ending）
+- **Bad Ending**：巴士上永远不接脑内来电 → `refuse_call`
+- **Bad Ending**：医院里藏起龙猫钥匙扣、指认紫衣女孩 → `ryoko_dies`
+- 挂断后再接通 / 追问幻觉 / 便利店拒绝互证 / 医院里先说会死或说出自己的衣服：多两句后折回主线
+- 真结局：`true_end`
 
-## 地点（本轮）
+## 地点
 
-`classroom` / `library` / `ryoko_room` / `bus` / `home_living` / `convenience_store`
-
-房间晚间与早晨可用同一 scene + flags，或拆两个 scene id，但 `location` 都指向 bible 里的房间。
+`classroom` / `library` / `ryoko_room` / `bus` / `home_living` / `convenience_store` / `airport_stop` / `hospital` / `junkyard` / `university`
 
 ## 事件类型
 
 只用 schema 里的：`narration` `dialogue` `choice` `set_flag` `goto` `ending` `phone_ring` `phone_talk` `phone_hang` `checkpoint` `objective`
 
-- 脑内通话一律 `phone_*`，不要写成普通 `dialogue` 冒充电话。
-- 对白尽量带 `source_id`，且必须指向 bible 已有 excerpt。
+- 脑内通话一律 `phone_*`。
+- 对白尽量带 `source_id`。
 - `speaker` / `from` 必须是 bible 角色 id，或 `narrator`。
-- 推进用 hotspot 的 `requireFlags` / `hideIfFlags` / `once` / `to`。
-- 关键节点写 `checkpoint`（至少：第二次接通真也之后、由美讲完规则之后）。
-
-## 硬约束
-
-- **禁止剧透由美 = 未来凉子**（IR 正文、选项、ending 文本都不许写）。
-- **禁止**第 3–5 节可玩内容：机场、车祸、医院时间悖论、445、垃圾站录音机、数年后代接。
-- 不写平行长线。不写战斗、背包、数值。
-- 主线骨架按原作，不要新增改变结局的人物。
-- 坐标 `x` `y` 用 0–1。玩家默认出生在场景下部。
+- 由美 = 未来凉子：**只允许出现在终章 `future_kitchen` 与 `true_end`**。此前不得剧透。
 
 ## 完成后
 

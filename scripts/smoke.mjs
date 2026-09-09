@@ -12,7 +12,7 @@ const browser = await puppeteer.launch({
 });
 
 const page = await browser.newPage();
-page.setDefaultTimeout(60000);
+page.setDefaultTimeout(120000);
 await page.setViewport({ width: 1100, height: 900 });
 
 const failures = [];
@@ -35,7 +35,7 @@ async function ui() {
 }
 
 async function advanceUntilChoiceOrIdle() {
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < 250; i++) {
     const s = await ui();
     if (s.ending || s.choices || !s.vn) return s;
     await page.click("#vn-layer");
@@ -67,6 +67,23 @@ async function pick(contains) {
     );
     btn?.click();
   }, contains);
+}
+
+async function interactAndPlay(id, picks = []) {
+  await interact(id);
+  const remaining = [...picks];
+  for (let n = 0; n < 40; n++) {
+    const s = await advanceUntilChoiceOrIdle();
+    if (s.ending) return s;
+    if (s.choices) {
+      const want = remaining.shift();
+      if (!want) throw new Error(`unexpected choice on ${id}: ${s.choiceLabels.join(" | ")}`);
+      await pick(want);
+      continue;
+    }
+    return s;
+  }
+  throw new Error(`interactAndPlay stalled on ${id}`);
 }
 
 async function sequence(ids) {
@@ -158,11 +175,20 @@ try {
   s = await advanceUntilChoiceOrIdle();
 
   s = await sequence(["kotatsu", "dial", "wait", "to_store"]);
-  await interact("magazine");
-  s = await advanceUntilChoiceOrIdle();
-  if (s.choices) await pick("让他先查");
-  s = await advanceUntilChoiceOrIdle();
-  check(s.ending && s.endingTitle.includes("第 1–2 节"), `chapter ending: ${s.endingTitle}`);
+  s = await interactAndPlay("magazine", ["让他先查"]);
+  s = await interactAndPlay("decide_meet", ["好。我去机场接你。"]);
+  s = await interactAndPlay("landline");
+  s = await interactAndPlay("call_yumi");
+  s = await interactAndPlay("to_airport");
+  s = await interactAndPlay("plane_call", ["大脑相通"]);
+  s = await interactAndPlay("arrive");
+  s = await interactAndPlay("sidewalk");
+  s = await interactAndPlay("sofa", ["求他不要出机场", "拿大包包、穿淡紫色外套"]);
+  s = await interactAndPlay("cabinet");
+  s = await interactAndPlay("last_yumi");
+  s = await interactAndPlay("years_later");
+  s = await interactAndPlay("answer_past");
+  check(s.ending && s.endingTitle.includes("Calling You"), `true ending: ${s.endingTitle}`);
 
   await page.click("#btn-ending-restart");
   await page.waitForSelector("#vn-layer:not([hidden])");

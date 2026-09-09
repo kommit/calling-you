@@ -97,9 +97,11 @@ for (const [id, scene] of Object.entries(ir.scenes)) {
   }
 }
 
-const leaked = JSON.stringify(ir).includes("未来的凉子") || JSON.stringify(ir).includes("未来的自己");
-if (leaked) {
-  fail("playable IR appears to spoil that Yumi is future Ryoko");
+const leakedScenes = Object.entries(ir.scenes)
+  .filter(([id]) => id !== "future_kitchen")
+  .map(([, scene]) => scene);
+if (JSON.stringify(leakedScenes).includes("未来的凉子") || JSON.stringify(leakedScenes).includes("未来的自己")) {
+  fail("playable IR spoils that Yumi is future Ryoko before the finale");
 }
 
 const reachableEndings = new Set();
@@ -129,7 +131,8 @@ function traceScene(id) {
 
 traceScene(ir.start);
 if (!reachableEndings.has("refuse_call")) fail("refuse_call ending is not reachable");
-if (!reachableEndings.has("ch12_complete")) fail("ch12_complete ending is not reachable");
+if (!reachableEndings.has("ryoko_dies")) fail("ryoko_dies ending is not reachable");
+if (!reachableEndings.has("true_end")) fail("true_end ending is not reachable");
 
 if (errors.length) {
   console.error(`validate failed (${errors.length}):`);

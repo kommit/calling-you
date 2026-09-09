@@ -285,6 +285,10 @@ button:disabled {
   background: rgba(12, 14, 18, 0.94);
 }
 
+#ending-layer[data-kind="good"] #ending-title {
+  color: var(--accent);
+}
+
 #ending-layer[data-kind="bad"] #ending-title {
   color: var(--danger);
 }

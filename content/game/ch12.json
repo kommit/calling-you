@@ -1,18 +1,27 @@
 {
-  "id": "calling-you-ch12",
+  "id": "calling-you",
   "title": "只有你听到",
-  "subtitle": "calling you · 第 1–2 节",
+  "subtitle": "calling you",
   "player": "ryoko",
   "bible": "story-bible.json",
   "start": "classroom",
-  "playable_sections": [1, 2],
+  "playable_sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
   "scenes": {
     "classroom": {
       "id": "classroom",
       "location": "classroom",
       "title": "教室",
       "objective": "挨过休息时间，找一个能容下自己的地方",
-      "spawn": { "x": 0.5, "y": 0.82 },
+      "spawn": {
+        "x": 0.5,
+        "y": 0.82
+      },
       "entry": [
         {
           "type": "narration",
@@ -24,7 +33,10 @@
           "text": "没唱过卡拉OK，也没拍过贴纸照。连我自己都觉得，这样的人真是罕见极了。",
           "source_id": "s1_no_phone"
         },
-        { "type": "objective", "text": "看看教室里的人们，然后离开这里" }
+        {
+          "type": "objective",
+          "text": "看看教室里的人们，然后离开这里"
+        }
       ],
       "hotspots": [
         {
@@ -44,8 +56,14 @@
               "text": "他们手拉手围成一个圈在笑。只有我在圈外，无聊地踢着小石头。",
               "source_id": "s1_circle"
             },
-            { "type": "set_flag", "flag": "felt_lonely" },
-            { "type": "objective", "text": "可以去图书馆了" }
+            {
+              "type": "set_flag",
+              "flag": "felt_lonely"
+            },
+            {
+              "type": "objective",
+              "text": "可以去图书馆了"
+            }
           ]
         },
         {
@@ -70,7 +88,10 @@
               "text": "小学时有人夸过我的发型。我高兴了两年。后来在走廊里听见她跟朋友说：其实一点都不适合她。",
               "source_id": "s1_hair"
             },
-            { "type": "set_flag", "flag": "sat_desk" }
+            {
+              "type": "set_flag",
+              "flag": "sat_desk"
+            }
           ]
         },
         {
@@ -80,7 +101,9 @@
           "y": 0.52,
           "kind": "exit",
           "to": "library",
-          "requireFlags": ["felt_lonely"],
+          "requireFlags": [
+            "felt_lonely"
+          ],
           "events": [
             {
               "type": "narration",
@@ -96,7 +119,10 @@
       "location": "library",
       "title": "图书馆",
       "objective": "在暖气旁边坐一会儿",
-      "spawn": { "x": 0.5, "y": 0.82 },
+      "spawn": {
+        "x": 0.5,
+        "y": 0.82
+      },
       "entry": [
         {
           "type": "narration",
@@ -144,8 +170,14 @@
               "type": "narration",
               "text": "不知从何时起，只要幻想一下自己独有的手机，嘴角就会向上弯。"
             },
-            { "type": "set_flag", "flag": "imagined_phone" },
-            { "type": "objective", "text": "放学后回家" }
+            {
+              "type": "set_flag",
+              "flag": "imagined_phone"
+            },
+            {
+              "type": "objective",
+              "text": "放学后回家"
+            }
           ]
         },
         {
@@ -155,7 +187,9 @@
           "y": 0.74,
           "kind": "exit",
           "to": "ryoko_room",
-          "requireFlags": ["imagined_phone"],
+          "requireFlags": [
+            "imagined_phone"
+          ],
           "events": [
             {
               "type": "narration",
@@ -166,7 +200,10 @@
               "text": "途经电器店时，我拿了几张手机宣传单。",
               "source_id": "s1_flyers"
             },
-            { "type": "set_flag", "flag": "got_flyers" }
+            {
+              "type": "set_flag",
+              "flag": "got_flyers"
+            }
           ]
         }
       ]
@@ -176,7 +213,10 @@
       "location": "ryoko_room",
       "title": "自己的房间",
       "objective": "把那部手机想得更清楚一点",
-      "spawn": { "x": 0.5, "y": 0.84 },
+      "spawn": {
+        "x": 0.5,
+        "y": 0.84
+      },
       "entry": [
         {
           "type": "narration",
@@ -190,14 +230,19 @@
           "x": 0.3,
           "y": 0.4,
           "kind": "object",
-          "hideIfFlags": ["night_over"],
+          "hideIfFlags": [
+            "night_over"
+          ],
           "events": [
             {
               "type": "narration",
               "text": "我把宣传单放在桌上，托着下巴。最新机型有很多方便的功能啊。",
               "source_id": "s1_flyers"
             },
-            { "type": "set_flag", "flag": "read_flyers" }
+            {
+              "type": "set_flag",
+              "flag": "read_flyers"
+            }
           ]
         },
         {
@@ -206,7 +251,9 @@
           "x": 0.56,
           "y": 0.46,
           "kind": "object",
-          "hideIfFlags": ["night_over"],
+          "hideIfFlags": [
+            "night_over"
+          ],
           "events": [
             {
               "type": "narration",
@@ -223,8 +270,14 @@
               "text": "它不属于任何人，是惟我独有的。不用充电，屏幕也不会脏，钟也好好走着。",
               "source_id": "s1_only_mine"
             },
-            { "type": "set_flag", "flag": "imagined_details" },
-            { "type": "objective", "text": "睡一觉，让冬天过去一点" }
+            {
+              "type": "set_flag",
+              "flag": "imagined_details"
+            },
+            {
+              "type": "objective",
+              "text": "睡一觉，让冬天过去一点"
+            }
           ]
         },
         {
@@ -233,14 +286,32 @@
           "x": 0.22,
           "y": 0.74,
           "kind": "object",
-          "requireFlags": ["imagined_details"],
-          "hideIfFlags": ["night_over"],
+          "requireFlags": [
+            "imagined_details"
+          ],
+          "hideIfFlags": [
+            "night_over"
+          ],
           "events": [
-            { "type": "narration", "text": "不知不觉，两个小时溜走了。那洁白小巧的物体，轮廓越来越鲜明。" },
-            { "type": "narration", "text": "一月份的一个早上。天气很冷，天阴沉得很。" },
-            { "type": "set_flag", "flag": "night_over" },
-            { "type": "checkpoint" },
-            { "type": "objective", "text": "我的手机……放到哪里去了？" }
+            {
+              "type": "narration",
+              "text": "不知不觉，两个小时溜走了。那洁白小巧的物体，轮廓越来越鲜明。"
+            },
+            {
+              "type": "narration",
+              "text": "一月份的一个早上。天气很冷，天阴沉得很。"
+            },
+            {
+              "type": "set_flag",
+              "flag": "night_over"
+            },
+            {
+              "type": "checkpoint"
+            },
+            {
+              "type": "objective",
+              "text": "我的手机……放到哪里去了？"
+            }
           ]
         },
         {
@@ -249,8 +320,12 @@
           "x": 0.22,
           "y": 0.74,
           "kind": "object",
-          "requireFlags": ["night_over"],
-          "hideIfFlags": ["searched_phone"],
+          "requireFlags": [
+            "night_over"
+          ],
+          "hideIfFlags": [
+            "searched_phone"
+          ],
           "events": [
             {
               "type": "narration",
@@ -263,8 +338,14 @@
               "text": "我的手机放到哪里去了？",
               "source_id": "s1_morning_search"
             },
-            { "type": "set_flag", "flag": "searched_phone" },
-            { "type": "objective", "text": "门外有脚步声" }
+            {
+              "type": "set_flag",
+              "flag": "searched_phone"
+            },
+            {
+              "type": "objective",
+              "text": "门外有脚步声"
+            }
           ]
         },
         {
@@ -273,8 +354,12 @@
           "x": 0.88,
           "y": 0.32,
           "kind": "npc",
-          "requireFlags": ["searched_phone"],
-          "hideIfFlags": ["talked_mother"],
+          "requireFlags": [
+            "searched_phone"
+          ],
+          "hideIfFlags": [
+            "talked_mother"
+          ],
           "events": [
             {
               "type": "dialogue",
@@ -299,8 +384,14 @@
               "text": "那奇怪的嗓音把我敲醒。对了——我的手机在现实里根本不存在。",
               "source_id": "s1_mother_phone"
             },
-            { "type": "set_flag", "flag": "talked_mother" },
-            { "type": "objective", "text": "看一眼墙上的钟" }
+            {
+              "type": "set_flag",
+              "flag": "talked_mother"
+            },
+            {
+              "type": "objective",
+              "text": "看一眼墙上的钟"
+            }
           ]
         },
         {
@@ -309,8 +400,12 @@
           "x": 0.68,
           "y": 0.26,
           "kind": "object",
-          "requireFlags": ["talked_mother"],
-          "hideIfFlags": ["clock_synced"],
+          "requireFlags": [
+            "talked_mother"
+          ],
+          "hideIfFlags": [
+            "clock_synced"
+          ],
           "events": [
             {
               "type": "narration",
@@ -327,9 +422,18 @@
               "text": "虚构的东西会指示正确的时刻吗？脑内是八时十二分。墙上的钟，分针动了一下，刚好也是八时十二分。",
               "source_id": "s1_clock_match"
             },
-            { "type": "narration", "text": "心跳加速。幻想的手指弹了弹幻想的机身，发出很轻很细的叮咚声。" },
-            { "type": "set_flag", "flag": "clock_synced" },
-            { "type": "objective", "text": "放学后，去搭巴士" }
+            {
+              "type": "narration",
+              "text": "心跳加速。幻想的手指弹了弹幻想的机身，发出很轻很细的叮咚声。"
+            },
+            {
+              "type": "set_flag",
+              "flag": "clock_synced"
+            },
+            {
+              "type": "objective",
+              "text": "放学后，去搭巴士"
+            }
           ]
         },
         {
@@ -339,9 +443,14 @@
           "y": 0.78,
           "kind": "exit",
           "to": "bus",
-          "requireFlags": ["clock_synced"],
+          "requireFlags": [
+            "clock_synced"
+          ],
           "events": [
-            { "type": "narration", "text": "又一天结束。我两手插在衣袋里，垂着头去乘巴士。" }
+            {
+              "type": "narration",
+              "text": "又一天结束。我两手插在衣袋里，垂着头去乘巴士。"
+            }
           ]
         }
       ]
@@ -351,10 +460,18 @@
       "location": "bus",
       "title": "回家的巴士",
       "objective": "车厢里好安静……",
-      "spawn": { "x": 0.5, "y": 0.82 },
+      "spawn": {
+        "x": 0.5,
+        "y": 0.82
+      },
       "entry": [
-        { "type": "narration", "text": "车窗蒙着白雾，看不见外面。暖气让人昏昏欲睡。" },
-        { "type": "checkpoint" }
+        {
+          "type": "narration",
+          "text": "车窗蒙着白雾，看不见外面。暖气让人昏昏欲睡。"
+        },
+        {
+          "type": "checkpoint"
+        }
       ],
       "hotspots": [
         {
@@ -364,7 +481,10 @@
           "y": 0.32,
           "kind": "object",
           "events": [
-            { "type": "narration", "text": "我喜欢把被暖气烘热的脸贴在冰冷的玻璃上。可现在什么也看不见。" }
+            {
+              "type": "narration",
+              "text": "我喜欢把被暖气烘热的脸贴在冰冷的玻璃上。可现在什么也看不见。"
+            }
           ]
         },
         {
@@ -373,7 +493,9 @@
           "x": 0.48,
           "y": 0.36,
           "kind": "npc",
-          "hideIfFlags": ["heard_other_phone"],
+          "hideIfFlags": [
+            "heard_other_phone"
+          ],
           "once": true,
           "events": [
             {
@@ -396,8 +518,14 @@
               "text": "「为免给乘客造成不便，请尽量避免在车内使用手提电话。」",
               "source_id": "s1_driver"
             },
-            { "type": "set_flag", "flag": "heard_other_phone" },
-            { "type": "objective", "text": "……又有铃声？" }
+            {
+              "type": "set_flag",
+              "flag": "heard_other_phone"
+            },
+            {
+              "type": "objective",
+              "text": "……又有铃声？"
+            }
           ]
         },
         {
@@ -406,8 +534,13 @@
           "x": 0.52,
           "y": 0.68,
           "kind": "object",
-          "requireFlags": ["heard_other_phone"],
-          "hideIfFlags": ["answered_first", "refused_call"],
+          "requireFlags": [
+            "heard_other_phone"
+          ],
+          "hideIfFlags": [
+            "answered_first",
+            "refused_call"
+          ],
           "events": [
             {
               "type": "narration",
@@ -424,7 +557,10 @@
               "text": "钥匙扣轻轻响着。我战战兢兢地往大脑里看：那支幻想出来的白色手机，正在奏响来电。",
               "source_id": "s1_ring_in_brain"
             },
-            { "type": "phone_ring", "ringtone": "Calling You" },
+            {
+              "type": "phone_ring",
+              "ringtone": "Calling You"
+            },
             {
               "type": "choice",
               "prompt": "脑海里的白色手机正在响。",
@@ -437,7 +573,12 @@
                       "text": "近乎恐怖。这不可能。可我也不能把这部手机抛弃——它比任何事物都要真，都要美。",
                       "source_id": "s2_cannot_abandon"
                     },
-                    { "type": "phone_talk", "speaker": "ryoko", "text": "……喂喂？", "source_id": "s2_hello" },
+                    {
+                      "type": "phone_talk",
+                      "speaker": "ryoko",
+                      "text": "……喂喂？",
+                      "source_id": "s2_hello"
+                    },
                     {
                       "type": "phone_talk",
                       "speaker": "shinya",
@@ -449,39 +590,87 @@
                       "text": "年轻男性的声音。意想不到的事让我非常恐慌。我禁不住挂了电话。",
                       "source_id": "s2_connected"
                     },
-                    { "type": "phone_hang" },
-                    { "type": "set_flag", "flag": "answered_first" },
-                    { "type": "set_flag", "flag": "hung_up" },
-                    { "type": "checkpoint" },
-                    { "type": "objective", "text": "到站了。下车。" }
+                    {
+                      "type": "phone_hang"
+                    },
+                    {
+                      "type": "set_flag",
+                      "flag": "answered_first"
+                    },
+                    {
+                      "type": "set_flag",
+                      "flag": "hung_up"
+                    },
+                    {
+                      "type": "checkpoint"
+                    },
+                    {
+                      "type": "objective",
+                      "text": "到站了。下车。"
+                    }
                   ]
                 },
                 {
                   "text": "再等等，一定是听错了",
                   "events": [
-                    { "type": "narration", "text": "我抓紧书包。旋律却不肯停，一遍又一遍，只有我听得见。" },
-                    { "type": "narration", "text": "手指还是伸向了那部不存在的手机。" },
-                    { "type": "phone_talk", "speaker": "ryoko", "text": "……喂喂？", "source_id": "s2_hello" },
+                    {
+                      "type": "narration",
+                      "text": "我抓紧书包。旋律却不肯停，一遍又一遍，只有我听得见。"
+                    },
+                    {
+                      "type": "narration",
+                      "text": "手指还是伸向了那部不存在的手机。"
+                    },
+                    {
+                      "type": "phone_talk",
+                      "speaker": "ryoko",
+                      "text": "……喂喂？",
+                      "source_id": "s2_hello"
+                    },
                     {
                       "type": "phone_talk",
                       "speaker": "shinya",
                       "text": "啊，这个……真的接通了。",
                       "source_id": "s2_connected"
                     },
-                    { "type": "narration", "text": "我吓得挂断。" },
-                    { "type": "phone_hang" },
-                    { "type": "set_flag", "flag": "answered_first" },
-                    { "type": "set_flag", "flag": "hung_up" },
-                    { "type": "checkpoint" },
-                    { "type": "objective", "text": "到站了。下车。" }
+                    {
+                      "type": "narration",
+                      "text": "我吓得挂断。"
+                    },
+                    {
+                      "type": "phone_hang"
+                    },
+                    {
+                      "type": "set_flag",
+                      "flag": "answered_first"
+                    },
+                    {
+                      "type": "set_flag",
+                      "flag": "hung_up"
+                    },
+                    {
+                      "type": "checkpoint"
+                    },
+                    {
+                      "type": "objective",
+                      "text": "到站了。下车。"
+                    }
                   ]
                 },
                 {
                   "text": "这不是我的。不要管它。永远不要管。",
                   "events": [
-                    { "type": "set_flag", "flag": "refused_call" },
-                    { "type": "phone_hang" },
-                    { "type": "ending", "id": "refuse_call" }
+                    {
+                      "type": "set_flag",
+                      "flag": "refused_call"
+                    },
+                    {
+                      "type": "phone_hang"
+                    },
+                    {
+                      "type": "ending",
+                      "id": "refuse_call"
+                    }
                   ]
                 }
               ]
@@ -494,10 +683,19 @@
           "x": 0.9,
           "y": 0.76,
           "kind": "exit",
-          "requireFlags": ["hung_up"],
+          "requireFlags": [
+            "hung_up"
+          ],
           "events": [
-            { "type": "narration", "text": "我给司机看过月票，正要从暖和的车厢踏进冷风里——音乐又在大脑里奏响了。" },
-            { "type": "phone_ring", "from": "shinya", "ringtone": "Calling You" },
+            {
+              "type": "narration",
+              "text": "我给司机看过月票，正要从暖和的车厢踏进冷风里——音乐又在大脑里奏响了。"
+            },
+            {
+              "type": "phone_ring",
+              "from": "shinya",
+              "ringtone": "Calling You"
+            },
             {
               "type": "choice",
               "prompt": "寒风里，那部手机又在响。",
@@ -505,8 +703,14 @@
                 {
                   "text": "接听",
                   "events": [
-                    { "type": "set_flag", "flag": "answered_second" },
-                    { "type": "goto", "scene": "street_call" }
+                    {
+                      "type": "set_flag",
+                      "flag": "answered_second"
+                    },
+                    {
+                      "type": "goto",
+                      "scene": "street_call"
+                    }
                   ]
                 },
                 {
@@ -518,9 +722,18 @@
                       "text": "请不要挂电话！这绝不是恶作剧！",
                       "source_id": "s2_dont_hang"
                     },
-                    { "type": "narration", "text": "跃动的好奇心还是驱使我按了接听。" },
-                    { "type": "set_flag", "flag": "answered_second" },
-                    { "type": "goto", "scene": "street_call" }
+                    {
+                      "type": "narration",
+                      "text": "跃动的好奇心还是驱使我按了接听。"
+                    },
+                    {
+                      "type": "set_flag",
+                      "flag": "answered_second"
+                    },
+                    {
+                      "type": "goto",
+                      "scene": "street_call"
+                    }
                   ]
                 }
               ]
@@ -534,9 +747,16 @@
       "location": "bus",
       "title": "车站到家的路",
       "objective": "听那把声音把话说完",
-      "spawn": { "x": 0.5, "y": 0.82 },
+      "spawn": {
+        "x": 0.5,
+        "y": 0.82
+      },
       "entry": [
-        { "type": "phone_ring", "from": "shinya", "ringtone": "Calling You" },
+        {
+          "type": "phone_ring",
+          "from": "shinya",
+          "ringtone": "Calling You"
+        },
         {
           "type": "phone_talk",
           "speaker": "shinya",
@@ -582,24 +802,62 @@
                   "speaker": "ryoko",
                   "text": "不好意思，发生了这么多事，我想好好整理一下，可以先挂电话吗？"
                 },
-                { "type": "phone_talk", "speaker": "shinya", "text": "嗯，我也是这样想。" },
-                { "type": "phone_hang" },
-                { "type": "set_flag", "flag": "met_shinya" },
-                { "type": "checkpoint" },
-                { "type": "goto", "scene": "home_living" }
+                {
+                  "type": "phone_talk",
+                  "speaker": "shinya",
+                  "text": "嗯，我也是这样想。"
+                },
+                {
+                  "type": "phone_hang"
+                },
+                {
+                  "type": "set_flag",
+                  "flag": "met_shinya"
+                },
+                {
+                  "type": "checkpoint"
+                },
+                {
+                  "type": "goto",
+                  "scene": "home_living"
+                }
               ]
             },
             {
               "text": "再问一句：你该不会是我幻想出来的吧？",
               "events": [
-                { "type": "phone_talk", "speaker": "ryoko", "text": "……你该不会是我幻想出来的人吧？" },
-                { "type": "phone_talk", "speaker": "shinya", "text": "如果我也在想同样的事，那该怎么证明呢？" },
-                { "type": "narration", "text": "好久没跟人聊天了。再说下去，头脑会更乱。还是先挂吧。" },
-                { "type": "phone_hang" },
-                { "type": "set_flag", "flag": "met_shinya" },
-                { "type": "set_flag", "flag": "asked_if_fake" },
-                { "type": "checkpoint" },
-                { "type": "goto", "scene": "home_living" }
+                {
+                  "type": "phone_talk",
+                  "speaker": "ryoko",
+                  "text": "……你该不会是我幻想出来的人吧？"
+                },
+                {
+                  "type": "phone_talk",
+                  "speaker": "shinya",
+                  "text": "如果我也在想同样的事，那该怎么证明呢？"
+                },
+                {
+                  "type": "narration",
+                  "text": "好久没跟人聊天了。再说下去，头脑会更乱。还是先挂吧。"
+                },
+                {
+                  "type": "phone_hang"
+                },
+                {
+                  "type": "set_flag",
+                  "flag": "met_shinya"
+                },
+                {
+                  "type": "set_flag",
+                  "flag": "asked_if_fake"
+                },
+                {
+                  "type": "checkpoint"
+                },
+                {
+                  "type": "goto",
+                  "scene": "home_living"
+                }
               ]
             }
           ]
@@ -612,7 +870,10 @@
       "location": "home_living",
       "title": "家中",
       "objective": "弄清楚那通电话到底是什么",
-      "spawn": { "x": 0.5, "y": 0.84 },
+      "spawn": {
+        "x": 0.5,
+        "y": 0.84
+      },
       "entry": [
         {
           "type": "narration",
@@ -627,18 +888,35 @@
           "x": 0.46,
           "y": 0.56,
           "kind": "object",
-          "hideIfFlags": ["doubted"],
+          "hideIfFlags": [
+            "doubted"
+          ],
           "events": [
-            { "type": "narration", "text": "我泡了咖啡，躲进被炉。电视开着，却没有看。" },
+            {
+              "type": "narration",
+              "text": "我泡了咖啡，躲进被炉。电视开着，却没有看。"
+            },
             {
               "type": "narration",
               "text": "真也这个人，是否真的存在？会不会只是我渴望有个伴，才虚构出来的？",
               "source_id": "s2_doubt"
             },
-            { "type": "narration", "text": "太可怕了。这虚幻电话到底是什么。我一定要弄清楚——这回我要打给他。" },
-            { "type": "narration", "text": "可我不知道他的号码。那家伙把号码设成了隐藏。" },
-            { "type": "set_flag", "flag": "doubted" },
-            { "type": "objective", "text": "试着拨号" }
+            {
+              "type": "narration",
+              "text": "太可怕了。这虚幻电话到底是什么。我一定要弄清楚——这回我要打给他。"
+            },
+            {
+              "type": "narration",
+              "text": "可我不知道他的号码。那家伙把号码设成了隐藏。"
+            },
+            {
+              "type": "set_flag",
+              "flag": "doubted"
+            },
+            {
+              "type": "objective",
+              "text": "试着拨号"
+            }
           ]
         },
         {
@@ -647,39 +925,72 @@
           "x": 0.72,
           "y": 0.42,
           "kind": "object",
-          "requireFlags": ["doubted"],
-          "hideIfFlags": ["met_yumi"],
+          "requireFlags": [
+            "doubted"
+          ],
+          "hideIfFlags": [
+            "met_yumi"
+          ],
           "events": [
-            { "type": "phone_ring", "ringtone": "拨号音" },
-            { "type": "phone_talk", "speaker": "ryoko", "text": "117……会是天气预报吗？" },
+            {
+              "type": "phone_ring",
+              "ringtone": "拨号音"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "117……会是天气预报吗？"
+            },
             {
               "type": "phone_talk",
               "speaker": "narrator",
               "text": "「这个号码目前尚未有用户登记……」",
               "source_id": "s2_117"
             },
-            { "type": "narration", "text": "问询时间、警署、消防署，现实里的号码统统不通。听了约十五条留言后，我几乎要放弃。" },
-            { "type": "narration", "text": "又一个号码。这次没有留言，是接通的铃声。" },
-            { "type": "phone_talk", "speaker": "ryoko", "text": "喂喂？" },
+            {
+              "type": "narration",
+              "text": "问询时间、警署、消防署，现实里的号码统统不通。听了约十五条留言后，我几乎要放弃。"
+            },
+            {
+              "type": "narration",
+              "text": "又一个号码。这次没有留言，是接通的铃声。"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "喂喂？"
+            },
             {
               "type": "phone_talk",
               "speaker": "yumi",
               "text": "不，没什么，反正也是闲着。你叫什么名字？"
             },
-            { "type": "phone_talk", "speaker": "ryoko", "text": "……凉子。" },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "……凉子。"
+            },
             {
               "type": "phone_talk",
               "speaker": "yumi",
               "text": "噢，是凉子吗？我叫由美，是大学生。你好像很困惑呀，还没适应用大脑的电话讲话？",
               "source_id": "s2_yumi_hi"
             },
-            { "type": "phone_talk", "speaker": "ryoko", "text": "刚刚还有一位叫真也的男生打来……" },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "刚刚还有一位叫真也的男生打来……"
+            },
             {
               "type": "phone_talk",
               "speaker": "yumi",
               "text": "你也在怀疑吧？那个真也和我，是不是你自己幻想出来的人。"
             },
-            { "type": "phone_talk", "speaker": "yumi", "text": "下次他打来时，用我教你的方法，就能证明他是真实存在的。" },
+            {
+              "type": "phone_talk",
+              "speaker": "yumi",
+              "text": "下次他打来时，用我教你的方法，就能证明他是真实存在的。"
+            },
             {
               "type": "phone_talk",
               "speaker": "yumi",
@@ -699,13 +1010,33 @@
               "lag": "数日",
               "source_id": "s2_lag"
             },
-            { "type": "narration", "text": "相对我这边，由美似乎活在数日后的世界。时差是固定的：这边过五分钟，那边也过五分钟。" },
-            { "type": "phone_talk", "speaker": "yumi", "text": "真也一定会再打来的。没有什么好顾虑，下次按一下重拨就行。我还想再跟你聊呢。" },
-            { "type": "narration", "text": "「我还想再跟你聊呢。」这句话让我高兴了好一会。" },
-            { "type": "phone_hang" },
-            { "type": "set_flag", "flag": "met_yumi" },
-            { "type": "checkpoint" },
-            { "type": "objective", "text": "等真也打来" }
+            {
+              "type": "narration",
+              "text": "相对我这边，由美似乎活在数日后的世界。时差是固定的：这边过五分钟，那边也过五分钟。"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "yumi",
+              "text": "真也一定会再打来的。没有什么好顾虑，下次按一下重拨就行。我还想再跟你聊呢。"
+            },
+            {
+              "type": "narration",
+              "text": "「我还想再跟你聊呢。」这句话让我高兴了好一会。"
+            },
+            {
+              "type": "phone_hang"
+            },
+            {
+              "type": "set_flag",
+              "flag": "met_yumi"
+            },
+            {
+              "type": "checkpoint"
+            },
+            {
+              "type": "objective",
+              "text": "等真也打来"
+            }
           ]
         },
         {
@@ -714,17 +1045,32 @@
           "x": 0.46,
           "y": 0.56,
           "kind": "object",
-          "requireFlags": ["met_yumi"],
-          "hideIfFlags": ["shinya_lag"],
+          "requireFlags": [
+            "met_yumi"
+          ],
+          "hideIfFlags": [
+            "shinya_lag"
+          ],
           "events": [
-            { "type": "narration", "text": "两个小时后，熟悉的旋律又响了。" },
-            { "type": "phone_ring", "from": "shinya", "ringtone": "Calling You" },
+            {
+              "type": "narration",
+              "text": "两个小时后，熟悉的旋律又响了。"
+            },
+            {
+              "type": "phone_ring",
+              "from": "shinya",
+              "ringtone": "Calling You"
+            },
             {
               "type": "phone_talk",
               "speaker": "shinya",
               "text": "我想过了……你可能是我幻想出来的人。"
             },
-            { "type": "phone_talk", "speaker": "ryoko", "text": "由美告诉我一些事。还有一个证明的方法。" },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "由美告诉我一些事。还有一个证明的方法。"
+            },
             {
               "type": "phone_talk",
               "speaker": "ryoko",
@@ -739,11 +1085,28 @@
               "lag": "60分钟",
               "source_id": "s2_watches"
             },
-            { "type": "narration", "text": "我们之间也有时差。活在同一天里，他却在晚六十分钟的世界。" },
-            { "type": "phone_talk", "speaker": "ryoko", "text": "去便利店吧。用今天才上市的杂志。" },
-            { "type": "phone_talk", "speaker": "shinya", "text": "好。" },
-            { "type": "set_flag", "flag": "shinya_lag" },
-            { "type": "objective", "text": "去便利店。电话不要挂。" }
+            {
+              "type": "narration",
+              "text": "我们之间也有时差。活在同一天里，他却在晚六十分钟的世界。"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "去便利店吧。用今天才上市的杂志。"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "shinya",
+              "text": "好。"
+            },
+            {
+              "type": "set_flag",
+              "flag": "shinya_lag"
+            },
+            {
+              "type": "objective",
+              "text": "去便利店。电话不要挂。"
+            }
           ]
         },
         {
@@ -753,9 +1116,14 @@
           "y": 0.76,
           "kind": "exit",
           "to": "convenience_store",
-          "requireFlags": ["shinya_lag"],
+          "requireFlags": [
+            "shinya_lag"
+          ],
           "events": [
-            { "type": "narration", "text": "十分钟后，我把自行车停在便利店旁。四周漆黑，店里被日光灯照得通亮。脑里的电话一直连着。" }
+            {
+              "type": "narration",
+              "text": "十分钟后，我把自行车停在便利店旁。四周漆黑，店里被日光灯照得通亮。脑里的电话一直连着。"
+            }
           ]
         }
       ]
@@ -765,10 +1133,20 @@
       "location": "convenience_store",
       "title": "便利店",
       "objective": "用一本不可能事先看过的杂志",
-      "spawn": { "x": 0.5, "y": 0.84 },
+      "spawn": {
+        "x": 0.5,
+        "y": 0.84
+      },
       "entry": [
-        { "type": "phone_talk", "speaker": "shinya", "text": "我也到了。今天好像是新一期周刊《少年星期天》的出版日。" },
-        { "type": "objective", "text": "调查杂志架" }
+        {
+          "type": "phone_talk",
+          "speaker": "shinya",
+          "text": "我也到了。今天好像是新一期周刊《少年星期天》的出版日。"
+        },
+        {
+          "type": "objective",
+          "text": "调查杂志架"
+        }
       ],
       "hotspots": [
         {
@@ -777,7 +1155,9 @@
           "x": 0.5,
           "y": 0.42,
           "kind": "object",
-          "hideIfFlags": ["proof_done"],
+          "hideIfFlags": [
+            "proof_done"
+          ],
           "events": [
             {
               "type": "phone_talk",
@@ -792,44 +1172,1127 @@
                 {
                   "text": "让他先查，我来对照",
                   "events": [
-                    { "type": "phone_talk", "speaker": "shinya", "text": "149页是……《Memory Off》。安达充的连载，还是后续篇。" },
-                    { "type": "narration", "text": "我翻开面前那本。一模一样。" },
+                    {
+                      "type": "phone_talk",
+                      "speaker": "shinya",
+                      "text": "149页是……《Memory Off》。安达充的连载，还是后续篇。"
+                    },
+                    {
+                      "type": "narration",
+                      "text": "我翻开面前那本。一模一样。"
+                    },
                     {
                       "type": "narration",
                       "text": "真也确是一个活脱脱的人。他正活在这个世界的某个地方。",
                       "source_id": "s2_real"
                     },
-                    { "type": "phone_talk", "speaker": "shinya", "text": "轮到我了。355页第三个画面上写了什么？" },
-                    { "type": "phone_talk", "speaker": "ryoko", "text": "上面画着衣着怪异的人，还有古怪的对白……我难以启齿。" },
-                    { "type": "phone_talk", "speaker": "shinya", "text": "真的，跟你答得一模一样！你也是个真人！" },
+                    {
+                      "type": "phone_talk",
+                      "speaker": "shinya",
+                      "text": "轮到我了。355页第三个画面上写了什么？"
+                    },
+                    {
+                      "type": "phone_talk",
+                      "speaker": "ryoko",
+                      "text": "上面画着衣着怪异的人，还有古怪的对白……我难以启齿。"
+                    },
+                    {
+                      "type": "phone_talk",
+                      "speaker": "shinya",
+                      "text": "真的，跟你答得一模一样！你也是个真人！"
+                    },
                     {
                       "type": "narration",
                       "text": "我心里笑了。靠大脑电话谈话，要掩饰情感并不容易。",
                       "source_id": "s2_laugh"
                     },
-                    { "type": "set_flag", "flag": "proof_done" },
-                    { "type": "phone_hang" },
-                    { "type": "ending", "id": "ch12_complete" }
+                    {
+                      "type": "set_flag",
+                      "flag": "proof_done"
+                    },
+                    {
+                      "type": "phone_hang"
+                    },
+                    {
+                      "type": "checkpoint"
+                    },
+                    {
+                      "type": "goto",
+                      "scene": "home_bond"
+                    }
                   ]
                 },
                 {
                   "text": "不查。我还是没法相信。",
                   "events": [
-                    { "type": "phone_talk", "speaker": "shinya", "text": "……那我先说我看到的，你不用回答也行。" },
-                    { "type": "narration", "text": "犹豫只持续了几秒。手指还是翻开了那页——如果答案对得上，我就再也无法假装这只是幻觉。" },
-                    { "type": "phone_talk", "speaker": "shinya", "text": "149页是《Memory Off》。" },
-                    { "type": "narration", "text": "一模一样。" },
+                    {
+                      "type": "phone_talk",
+                      "speaker": "shinya",
+                      "text": "……那我先说我看到的，你不用回答也行。"
+                    },
+                    {
+                      "type": "narration",
+                      "text": "犹豫只持续了几秒。手指还是翻开了那页——如果答案对得上，我就再也无法假装这只是幻觉。"
+                    },
+                    {
+                      "type": "phone_talk",
+                      "speaker": "shinya",
+                      "text": "149页是《Memory Off》。"
+                    },
+                    {
+                      "type": "narration",
+                      "text": "一模一样。"
+                    },
                     {
                       "type": "narration",
                       "text": "真也确是一个活脱脱的人。",
                       "source_id": "s2_real"
                     },
-                    { "type": "set_flag", "flag": "proof_done" },
-                    { "type": "phone_hang" },
-                    { "type": "ending", "id": "ch12_complete" }
+                    {
+                      "type": "set_flag",
+                      "flag": "proof_done"
+                    },
+                    {
+                      "type": "phone_hang"
+                    },
+                    {
+                      "type": "checkpoint"
+                    },
+                    {
+                      "type": "goto",
+                      "scene": "home_bond"
+                    }
                   ]
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    "home_bond": {
+      "id": "home_bond",
+      "location": "home_living",
+      "title": "此后的日子",
+      "objective": "你们开始几乎整天连着线",
+      "spawn": {
+        "x": 0.5,
+        "y": 0.84
+      },
+      "entry": [
+        {
+          "type": "narration",
+          "text": "此后真也经常来电。课间休息，我独自看着大家喧闹，却开始期待那首熟悉的旋律。",
+          "source_id": "s2_look_forward"
+        },
+        {
+          "type": "narration",
+          "text": "真也住得很远，可我总觉得他很近。他让我知道，自己并不是孤独的。",
+          "source_id": "s3_not_alone"
+        },
+        {
+          "type": "checkpoint"
+        },
+        {
+          "type": "objective",
+          "text": "跟他聊聊见面的事"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "days",
+          "label": "被炉",
+          "x": 0.42,
+          "y": 0.56,
+          "kind": "object",
+          "hideIfFlags": [
+            "agreed_meet"
+          ],
+          "events": [
+            {
+              "type": "narration",
+              "text": "我们无所不说。吉卜力、龙猫、牙膏的牌子，还有他捡来的那台画面会扭曲的旧电视。"
+            },
+            {
+              "type": "narration",
+              "text": "我请他下次在垃圾站帮我找一部轻巧的录音机。他说跟我聊天很愉快。"
+            },
+            {
+              "type": "objective",
+              "text": "也许，可以见一面"
+            }
+          ]
+        },
+        {
+          "id": "decide_meet",
+          "label": "脑内电话",
+          "x": 0.7,
+          "y": 0.4,
+          "kind": "object",
+          "hideIfFlags": [
+            "agreed_meet"
+          ],
+          "events": [
+            {
+              "type": "phone_talk",
+              "speaker": "shinya",
+              "text": "我们见面谈谈。",
+              "source_id": "s3_meet"
+            },
+            {
+              "type": "narration",
+              "text": "大脑手机固然不错，可若能一边喝咖啡一边谈心，肯定别有一番滋味。",
+              "source_id": "s3_meet"
+            },
+            {
+              "type": "choice",
+              "prompt": "高中生要跨过这距离，并不容易。",
+              "options": [
+                {
+                  "text": "好。我去机场接你。",
+                  "events": [
+                    {
+                      "type": "narration",
+                      "text": "他还是用自己的积蓄买了机票。我们没互送过相片，将在机场第一次看见对方。",
+                      "source_id": "s3_ticket"
+                    },
+                    {
+                      "type": "set_flag",
+                      "flag": "agreed_meet"
+                    },
+                    {
+                      "type": "phone_hang"
+                    },
+                    {
+                      "type": "objective",
+                      "text": "见面前一天，用家里的电话打给他"
+                    }
+                  ]
+                },
+                {
+                  "text": "再想想……太远了。",
+                  "events": [
+                    {
+                      "type": "phone_talk",
+                      "speaker": "shinya",
+                      "text": "那我先把票买了。你不用立刻决定。"
+                    },
+                    {
+                      "type": "narration",
+                      "text": "他说完，我还是答应了。积蓄换来的机票，已经在他手里。",
+                      "source_id": "s3_ticket"
+                    },
+                    {
+                      "type": "set_flag",
+                      "flag": "agreed_meet"
+                    },
+                    {
+                      "type": "phone_hang"
+                    },
+                    {
+                      "type": "objective",
+                      "text": "见面前一天，用家里的电话打给他"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "landline",
+          "label": "客厅的电话",
+          "x": 0.22,
+          "y": 0.38,
+          "kind": "object",
+          "requireFlags": [
+            "agreed_meet"
+          ],
+          "hideIfFlags": [
+            "landline_done"
+          ],
+          "events": [
+            {
+              "type": "narration",
+              "text": "先用大脑手机问到他家的号码，再握紧客厅那只扁平乌黑的听筒。嘟——嘟——。这还是第一次，没有时差。",
+              "source_id": "s3_real_phone"
+            },
+            {
+              "type": "dialogue",
+              "speaker": "shinya",
+              "text": "喂喂，是凉子吗？",
+              "source_id": "s3_real_phone"
+            },
+            {
+              "type": "dialogue",
+              "speaker": "shinya",
+              "text": "不好意思，请你转告一小时前的我：留意脚下！",
+              "source_id": "s3_toe"
+            },
+            {
+              "type": "dialogue",
+              "speaker": "ryoko",
+              "text": "怎么了？"
+            },
+            {
+              "type": "dialogue",
+              "speaker": "shinya",
+              "text": "刚拿电话时，小脚趾撞到柱子上了，很痛……",
+              "source_id": "s3_toe"
+            },
+            {
+              "type": "narration",
+              "text": "我忍住笑，把这件事告诉落后一小时、仍连在脑内电话里的他。那个过去的真也只回了一句：问一小时后的自己，物理作业写完没有。",
+              "source_id": "s3_toe"
+            },
+            {
+              "type": "dialogue",
+              "speaker": "ryoko",
+              "text": "由美说的简单方法就是这个。根本用不着去便利店，实际打个电话就行了！",
+              "source_id": "s3_simple"
+            },
+            {
+              "type": "dialogue",
+              "speaker": "shinya",
+              "text": "什么？就是这件事？",
+              "source_id": "s3_already"
+            },
+            {
+              "type": "dialogue",
+              "speaker": "ryoko",
+              "text": "你早发觉了？"
+            },
+            {
+              "type": "dialogue",
+              "speaker": "shinya",
+              "text": "一小时前你不是在大脑电话里说了吗？",
+              "source_id": "s3_already"
+            },
+            {
+              "type": "set_flag",
+              "flag": "landline_done"
+            },
+            {
+              "type": "checkpoint"
+            },
+            {
+              "type": "objective",
+              "text": "把这件事告诉由美"
+            }
+          ]
+        },
+        {
+          "id": "call_yumi",
+          "label": "打给由美",
+          "x": 0.72,
+          "y": 0.42,
+          "kind": "object",
+          "requireFlags": [
+            "landline_done"
+          ],
+          "hideIfFlags": [
+            "yumi_ganba"
+          ],
+          "events": [
+            {
+              "type": "phone_ring",
+              "from": "yumi",
+              "ringtone": "重拨"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "其实打个真实电话就可以真相大白了。你怎么不早些告诉我？"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "yumi",
+              "text": "不过，那样的话就没意思了，是吧？",
+              "source_id": "s3_yumi_ganba"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "yumi",
+              "text": "……明天要加油啊！",
+              "source_id": "s3_yumi_ganba"
+            },
+            {
+              "type": "narration",
+              "text": "她停了一下，像有点迟疑。那时我还听不懂。"
+            },
+            {
+              "type": "phone_hang"
+            },
+            {
+              "type": "set_flag",
+              "flag": "yumi_ganba"
+            },
+            {
+              "type": "objective",
+              "text": "翌日，去机场"
+            }
+          ]
+        },
+        {
+          "id": "to_airport",
+          "label": "去机场的巴士",
+          "x": 0.9,
+          "y": 0.76,
+          "kind": "exit",
+          "to": "airport_bus",
+          "requireFlags": [
+            "yumi_ganba"
+          ],
+          "events": [
+            {
+              "type": "narration",
+              "text": "因为堵车，巴士迟到了。车厢里挤得连苍蝇都飞不进去，全是去机场的人。"
+            }
+          ]
+        }
+      ]
+    },
+    "airport_bus": {
+      "id": "airport_bus",
+      "location": "bus",
+      "title": "去机场的巴士",
+      "objective": "堵车。他已经在云层上面了。",
+      "spawn": {
+        "x": 0.5,
+        "y": 0.82
+      },
+      "entry": [
+        {
+          "type": "checkpoint"
+        },
+        {
+          "type": "narration",
+          "text": "邻座是个穿淡紫色外套的女孩，年龄与我相若，化了妆，看上去更成熟，也很漂亮。大包包放在膝上。"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "purple_girl",
+          "label": "淡紫色外套",
+          "x": 0.32,
+          "y": 0.48,
+          "kind": "npc",
+          "events": [
+            {
+              "type": "narration",
+              "text": "她只当我在看窗外发呆。我们的对话发不出声音。"
+            },
+            {
+              "type": "set_flag",
+              "flag": "saw_purple"
+            }
+          ]
+        },
+        {
+          "id": "window",
+          "label": "蒙雾的车窗",
+          "x": 0.2,
+          "y": 0.3,
+          "kind": "object",
+          "events": [
+            {
+              "type": "narration",
+              "text": "我把被暖气烘热的脸贴上冰冷的玻璃，拭去一点雾。低云，像要下雪。街上几乎没有行人。"
+            }
+          ]
+        },
+        {
+          "id": "plane_call",
+          "label": "脑内的真也",
+          "x": 0.62,
+          "y": 0.4,
+          "kind": "object",
+          "hideIfFlags": [
+            "talked_on_bus"
+          ],
+          "events": [
+            {
+              "type": "phone_ring",
+              "from": "shinya",
+              "ringtone": "Calling You"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "早上电视说，今天是几年来最冷的一天。",
+              "source_id": "s3_coldest"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "本来该到了。堵车。你那边会不会迟到？",
+              "source_id": "s3_traffic"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "shinya",
+              "lag": "60分钟",
+              "text": "云层上不会塞车。我这边10：20，预定12：20到。你现在该是11：20。再过一小时，我就会出现在你的世界。",
+              "source_id": "s3_hour"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "shinya",
+              "text": "不过，我们怎样才能找到对方呢？",
+              "source_id": "s3_find"
+            },
+            {
+              "type": "choice",
+              "prompt": "你们不曾交换过相片。",
+              "options": [
+                {
+                  "text": "机场里最漂亮的女孩跟你说话，那就是我。",
+                  "events": [
+                    {
+                      "type": "phone_talk",
+                      "speaker": "shinya",
+                      "text": "你这么一说，我倒觉得永远都找不到你……",
+                      "source_id": "s3_pretty"
+                    }
+                  ]
+                },
+                {
+                  "text": "大脑相通，总会见得到的。",
+                  "events": [
+                    {
+                      "type": "phone_talk",
+                      "speaker": "shinya",
+                      "text": "那我到站台等你。找不到就问人。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "set_flag",
+              "flag": "talked_on_bus"
+            },
+            {
+              "type": "objective",
+              "text": "车终于动了。到站后下车。"
+            }
+          ]
+        },
+        {
+          "id": "arrive",
+          "label": "到站下车",
+          "x": 0.9,
+          "y": 0.76,
+          "kind": "exit",
+          "to": "airport_stop",
+          "requireFlags": [
+            "talked_on_bus"
+          ],
+          "events": [
+            {
+              "type": "narration",
+              "text": "12：38。额头碰了一下玻璃。邻座紫衣女孩拿起大包包，走向车门。我打算最后一个下去。",
+              "source_id": "s3_arrive"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "我坐的巴士到机场了，现在下车。"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "shinya",
+              "text": "知道了。如果我没在车站，你就告诉我要去的地方。"
+            }
+          ]
+        }
+      ]
+    },
+    "airport_stop": {
+      "id": "airport_stop",
+      "location": "airport_stop",
+      "title": "机场巴士站",
+      "objective": "冷风迎面扑来",
+      "spawn": {
+        "x": 0.5,
+        "y": 0.82
+      },
+      "entry": [
+        {
+          "type": "narration",
+          "text": "付了钱走下车。飞机轰隆隆从天上过来。真也是不是正赶来？",
+          "source_id": "s4_wind"
+        },
+        {
+          "type": "objective",
+          "text": "走上人行道"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "sidewalk",
+          "label": "人行道",
+          "x": 0.5,
+          "y": 0.45,
+          "kind": "object",
+          "once": true,
+          "events": [
+            {
+              "type": "narration",
+              "text": "什么地方传来哀号，随即明白：那是轮胎摩擦路面的声音。",
+              "source_id": "s4_car"
+            },
+            {
+              "type": "narration",
+              "text": "空荡的路上冒出一辆臃肿的黑色小车，直向我冲来。车窗后的司机眼睛睁得滚圆。我想伸手去拦——细细的手臂怎么挡得住。",
+              "source_id": "s4_car"
+            },
+            {
+              "type": "narration",
+              "text": "有人冲出来把我撞开。金属巨响，玻璃碎片从头顶撒落。",
+              "source_id": "s4_push"
+            },
+            {
+              "type": "narration",
+              "text": "小车越过人行道，撞进墙壁。一个男子仰面躺在我身边。若不是他，我会被夹成肉团。"
+            },
+            {
+              "type": "narration",
+              "text": "我右手擦伤，左手仍捏着小包包。他嘴唇颤动，血在路面上开了开去。脸上却有难以置信的笑容。"
+            },
+            {
+              "type": "dialogue",
+              "speaker": "shinya",
+              "text": "凉子，保险柜的号码是……445……445……",
+              "source_id": "s4_445"
+            },
+            {
+              "type": "narration",
+              "text": "那一瞬间我知道他是谁。真也吐着血说完，闭上眼睛。",
+              "source_id": "s4_445"
+            },
+            {
+              "type": "set_flag",
+              "flag": "crash_happened"
+            },
+            {
+              "type": "checkpoint"
+            },
+            {
+              "type": "goto",
+              "scene": "hospital"
+            }
+          ]
+        }
+      ]
+    },
+    "hospital": {
+      "id": "hospital",
+      "location": "hospital",
+      "title": "医院废弃走廊",
+      "objective": "透过过去，能改变现在吗？",
+      "spawn": {
+        "x": 0.5,
+        "y": 0.84
+      },
+      "entry": [
+        {
+          "type": "narration",
+          "text": "同一辆救护车。途中，他死了。",
+          "source_id": "s4_ambulance"
+        },
+        {
+          "type": "narration",
+          "text": "救护员念出驾驶证上的名字。那张拍得很丑的大头照。悲伤几乎要让我窒息。",
+          "source_id": "s4_license"
+        },
+        {
+          "type": "narration",
+          "text": "我挣脱他们的手，往医院无人的深处跑。"
+        },
+        {
+          "type": "checkpoint"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "sofa",
+          "label": "积灰的沙发",
+          "x": 0.48,
+          "y": 0.5,
+          "kind": "object",
+          "hideIfFlags": [
+            "hospital_done"
+          ],
+          "events": [
+            {
+              "type": "narration",
+              "text": "日光灯坏了。沙发积着灰和蛛网。右手的血嘀嗒往下淌。",
+              "source_id": "s4_sofa"
+            },
+            {
+              "type": "narration",
+              "text": "透过过去可以改变现在吗？倘若他没救我，也许就不会死。",
+              "source_id": "s4_change"
+            },
+            {
+              "type": "narration",
+              "text": "脑内电话还连着。现在13：05，那头是12：05。离事故还有三十分钟。",
+              "source_id": "s4_still"
+            },
+            {
+              "type": "phone_ring",
+              "from": "shinya",
+              "ringtone": "Calling You"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "……喂喂，是真也吗？"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "shinya",
+              "lag": "60分钟",
+              "text": "这三十分钟你没联络我。你能不能好好见我一面？"
+            },
+            {
+              "type": "choice",
+              "prompt": "他还不知道自己会死。",
+              "options": [
+                {
+                  "text": "求他不要出机场。就说你讨厌他。",
+                  "events": [
+                    {
+                      "type": "phone_talk",
+                      "speaker": "ryoko",
+                      "text": "飞机一到，不要出机场，立刻买回程票。我讨厌你。不想见到你。",
+                      "source_id": "s4_hate"
+                    }
+                  ]
+                },
+                {
+                  "text": "告诉他：来了会死。",
+                  "events": [
+                    {
+                      "type": "phone_talk",
+                      "speaker": "ryoko",
+                      "text": "真也，来了会死的。你不能来。",
+                      "source_id": "s4_die"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "shinya",
+              "text": "你在说谎。你是不想让我靠近巴士站。时间不能倒流。发生了就是发生了。我要去接你，你阻止不了。",
+              "source_id": "s4_lying"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "小车闯进人行道。有人把我撞开——那就是你。你替我送了命。",
+              "source_id": "s4_die"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "shinya",
+              "text": "只要知道你不是讨厌我就放心了。我要去救你。我还没见过你，你穿什么？",
+              "source_id": "s4_clothes"
+            },
+            {
+              "type": "choice",
+              "prompt": "你撒不撒谎，他都已经决定要来。",
+              "options": [
+                {
+                  "text": "拿大包包、穿淡紫色外套的就是我。",
+                  "events": [
+                    {
+                      "type": "phone_talk",
+                      "speaker": "ryoko",
+                      "text": "拿大包包、穿淡紫色外套的就是我。",
+                      "source_id": "s4_purple"
+                    },
+                    {
+                      "type": "set_flag",
+                      "flag": "lied_purple"
+                    },
+                    {
+                      "type": "goto",
+                      "scene": "hospital_replay"
+                    }
+                  ]
+                },
+                {
+                  "text": "说出自己的衣服，还有龙猫钥匙扣。",
+                  "events": [
+                    {
+                      "type": "phone_talk",
+                      "speaker": "ryoko",
+                      "text": "书包上挂着龙猫钥匙扣的，就是我。不要找错人。"
+                    },
+                    {
+                      "type": "narration",
+                      "text": "话一出口我就后悔。可他只轻轻应了一声。结局并未因此分叉。"
+                    },
+                    {
+                      "type": "set_flag",
+                      "flag": "told_truth_clothes"
+                    },
+                    {
+                      "type": "goto",
+                      "scene": "hospital_replay"
+                    }
+                  ]
+                },
+                {
+                  "text": "把钥匙扣藏进口袋，让他去找紫衣女孩。",
+                  "events": [
+                    {
+                      "type": "phone_talk",
+                      "speaker": "ryoko",
+                      "text": "拿大包包、穿淡紫色外套的就是我。记住，没有别的记号。"
+                    },
+                    {
+                      "type": "narration",
+                      "text": "我把龙猫钥匙扣塞进大衣深处。手在抖。"
+                    },
+                    {
+                      "type": "set_flag",
+                      "flag": "hid_keychain"
+                    },
+                    {
+                      "type": "ending",
+                      "id": "ryoko_dies"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "hospital_replay": {
+      "id": "hospital_replay",
+      "location": "hospital",
+      "title": "医院废弃走廊",
+      "objective": "时间正在迫近",
+      "spawn": {
+        "x": 0.48,
+        "y": 0.5
+      },
+      "entry": [
+        {
+          "type": "phone_talk",
+          "speaker": "ryoko",
+          "text": "一直以来都很感谢你。",
+          "source_id": "s4_thanks"
+        },
+        {
+          "type": "phone_talk",
+          "speaker": "shinya",
+          "lag": "60分钟",
+          "text": "车站就在前面。巴士停下了，吐着白气。你坐在上面吗？"
+        },
+        {
+          "type": "narration",
+          "text": "我向上天祈祷。若被撞的人是我，此刻这里的我会怎样？我只知道一件事：与他死别。"
+        },
+        {
+          "type": "phone_talk",
+          "speaker": "shinya",
+          "text": "先下来的是束领带的男人。不可能是你吧。"
+        },
+        {
+          "type": "phone_talk",
+          "speaker": "shinya",
+          "text": "……现在穿紫色外套的女孩子下来了。",
+          "source_id": "s4_not_you"
+        },
+        {
+          "type": "phone_talk",
+          "speaker": "ryoko",
+          "text": "对不起。谢谢。"
+        },
+        {
+          "type": "phone_talk",
+          "speaker": "shinya",
+          "text": "不是。那不是你。现在真正的你才下来，站在人行道上。",
+          "source_id": "s4_not_you"
+        },
+        {
+          "type": "phone_talk",
+          "speaker": "shinya",
+          "text": "有车……"
+        },
+        {
+          "type": "narration",
+          "text": "爆炸声夹着玻璃碎裂。明明听不见，却刻骨铭心。手表指向车祸后刚好一小时。"
+        },
+        {
+          "type": "phone_talk",
+          "speaker": "ryoko",
+          "text": "为什么……为什么？"
+        },
+        {
+          "type": "phone_talk",
+          "speaker": "shinya",
+          "text": "你犯了一个错误。包包上不挂着龙猫钥匙扣的话，还可以把我骗倒，可惜……",
+          "source_id": "s4_totoro"
+        },
+        {
+          "type": "phone_talk",
+          "speaker": "shinya",
+          "text": "我仰面躺着。还能看见被我撞开的你站起来。有没有受伤？"
+        },
+        {
+          "type": "phone_talk",
+          "speaker": "ryoko",
+          "text": "没你伤得严重……"
+        },
+        {
+          "type": "phone_talk",
+          "speaker": "shinya",
+          "text": "……你的暗疮没那么糟糕。",
+          "source_id": "s4_acne"
+        },
+        {
+          "type": "narration",
+          "text": "通话中断。只剩下空虚的电流声。嘟——嘟——"
+        },
+        {
+          "type": "phone_hang"
+        },
+        {
+          "type": "set_flag",
+          "flag": "hospital_done"
+        },
+        {
+          "type": "checkpoint"
+        },
+        {
+          "type": "goto",
+          "scene": "junkyard"
+        }
+      ],
+      "hotspots": []
+    },
+    "junkyard": {
+      "id": "junkyard",
+      "location": "junkyard",
+      "title": "雪中垃圾站",
+      "objective": "445",
+      "spawn": {
+        "x": 0.5,
+        "y": 0.84
+      },
+      "entry": [
+        {
+          "type": "narration",
+          "text": "护士发现我时，血已经凝固。司机当场身亡。我没对任何人提起大脑手机。"
+        },
+        {
+          "type": "narration",
+          "text": "葬礼之后，下雪。我迷了路，最后还是找到他常提起的那块空地。",
+          "source_id": "s5_snow"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "cabinet",
+          "label": "锈迹斑斑的柜子",
+          "x": 0.5,
+          "y": 0.42,
+          "kind": "object",
+          "hideIfFlags": [
+            "got_recorder"
+          ],
+          "events": [
+            {
+              "type": "narration",
+              "text": "随处可见的清洁柜，上面是三位数字密码锁。我转到 445。",
+              "source_id": "s5_445"
+            },
+            {
+              "type": "narration",
+              "text": "柜门还能开关。里面是一部轻巧的录音机。他一直记得那个约定。",
+              "source_id": "s5_recorder"
+            },
+            {
+              "type": "narration",
+              "text": "细雪里，我抱紧它，站了很久。"
+            },
+            {
+              "type": "set_flag",
+              "flag": "got_recorder"
+            },
+            {
+              "type": "objective",
+              "text": "还有一个电话，要打给由美"
+            }
+          ]
+        },
+        {
+          "id": "last_yumi",
+          "label": "打给由美",
+          "x": 0.72,
+          "y": 0.6,
+          "kind": "object",
+          "requireFlags": [
+            "got_recorder"
+          ],
+          "hideIfFlags": [
+            "last_yumi_call"
+          ],
+          "events": [
+            {
+              "type": "phone_ring",
+              "from": "yumi",
+              "ringtone": "Calling You"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "说什么只有数日的时差，原来是撒谎。",
+              "source_id": "s5_lie_days"
+            },
+            {
+              "type": "narration",
+              "text": "她没有否认。真也死去的前一天，她说要加油，像早已知道。"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "一直以来很感谢你。我常常想，要能成为你那样的人就好了。"
+            },
+            {
+              "type": "narration",
+              "text": "电话那头，她点了点头。我后来真的成了她那样的人。"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "yumi",
+              "text": "你要加油啊。",
+              "source_id": "s5_ganba"
+            },
+            {
+              "type": "narration",
+              "text": "那是我最后一次打给她。"
+            },
+            {
+              "type": "phone_hang"
+            },
+            {
+              "type": "set_flag",
+              "flag": "last_yumi_call"
+            },
+            {
+              "type": "checkpoint"
+            },
+            {
+              "type": "objective",
+              "text": "几年过去了"
+            }
+          ]
+        },
+        {
+          "id": "years_later",
+          "label": "几年后",
+          "x": 0.9,
+          "y": 0.76,
+          "kind": "exit",
+          "to": "future_kitchen",
+          "requireFlags": [
+            "last_yumi_call"
+          ],
+          "events": [
+            {
+              "type": "narration",
+              "text": "几年过去了。我经历了很多，也交了朋友。进大学以后，我买了真正的手机。",
+              "source_id": "s5_years"
+            }
+          ]
+        }
+      ]
+    },
+    "future_kitchen": {
+      "id": "future_kitchen",
+      "location": "university",
+      "title": "大学的厨房",
+      "objective": "一个人也能活得很潇洒的日子",
+      "spawn": {
+        "x": 0.5,
+        "y": 0.82
+      },
+      "entry": [
+        {
+          "type": "narration",
+          "text": "两手沾满泡沫洗碗的时候，尘封了好几年的大脑电话忽然响了。是《巴格达咖啡屋》的 Calling You。",
+          "source_id": "s5_ring"
+        },
+        {
+          "type": "objective",
+          "text": "接听"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "answer_past",
+          "label": "积灰的白手机",
+          "x": 0.5,
+          "y": 0.45,
+          "kind": "object",
+          "once": true,
+          "events": [
+            {
+              "type": "phone_ring",
+              "from": "girl",
+              "ringtone": "Calling You"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "喂喂。"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "girl",
+              "text": "请问……"
+            },
+            {
+              "type": "narration",
+              "text": "迫切的女声，焦急和不安缠在一起。我百感交集，眼眶发热。"
+            },
+            {
+              "type": "phone_talk",
+              "speaker": "ryoko",
+              "text": "不，没关系，反正闲着……",
+              "source_id": "s5_idle"
+            },
+            {
+              "type": "narration",
+              "text": "然后，我报上了假名字。",
+              "source_id": "s5_idle"
+            },
+            {
+              "type": "narration",
+              "text": "电话那头的女孩还没意识到：她拨的这个号码，就是自己未来的号码。",
+              "source_id": "s5_future"
+            },
+            {
+              "type": "narration",
+              "text": "现在的你也许正受着伤，走在叫人落泪的冷风里。没关系。即使再痛苦，也还有那部录音机，永远在身旁给我们勇气。",
+              "source_id": "s5_courage"
+            },
+            {
+              "type": "phone_hang"
+            },
+            {
+              "type": "ending",
+              "id": "true_end"
             }
           ]
         }
@@ -842,10 +2305,15 @@
       "title": "无人接听",
       "text": "旋律响了一阵，终于停了。车厢里只剩下暖气的声音。你把那部白色手机从脑子里推开，像推开所有可能接通你的人。后来你仍没有朋友，也没有手机。世界上任何一个角落，都不会再有人给你打电话。"
     },
-    "ch12_complete": {
-      "type": "chapter",
-      "title": "第 1–2 节 终",
-      "text": "此后真也经常来电。课间休息，你独自看着大家喧闹，却开始期待大脑里那首熟悉的旋律。由美也还在线路的某处。故事未完——见面、时差、以及尚未说出口的名字，要等引擎跑稳再继续。"
+    "ryoko_dies": {
+      "type": "bad",
+      "title": "无人可救",
+      "text": "他把紫衣女孩当成了你。车撞上最后下车、不胜寒风的那个人。一小时后的医院角落里，连那阵呜咽也一起消失了。龙猫钥匙扣安静地躺在口袋深处，没有人再报出 445。"
+    },
+    "true_end": {
+      "type": "good",
+      "title": "Calling You",
+      "text": "你报上假名，接住了过去那个冻伤的自己。录音机还在。世界上终于有人给你打电话——包括许多年后，你打给自己的那一通。"
     }
   }
 }
