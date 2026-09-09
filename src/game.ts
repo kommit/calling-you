@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { PlayScene, GAME_H, GAME_W } from "./PlayScene";
+import { PlayScene, GAME_H, GAME_W, INTERACT_RANGE } from "./PlayScene";
 import { clearSave, freshState, hasSave, loadSave, writeSave } from "./save";
 import type { GameEvent, GameIR, GameState, Hotspot, StoryBible } from "./types";
 import { UI } from "./ui";
@@ -79,10 +79,7 @@ export class GameRuntime {
       const sprite = this.play.spots.find((s) => s.data.id === id)?.sprite;
       if (sprite) {
         const d = Phaser.Math.Distance.Between(this.play.player.x, this.play.player.y, sprite.x, sprite.y);
-        if (d > 78) {
-          void this.runEvents([{ type: "narration", text: "再靠近一点。" }]);
-          return;
-        }
+        if (d > INTERACT_RANGE) return;
       }
     }
     void this.runHotspot(spot);

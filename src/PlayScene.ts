@@ -4,8 +4,11 @@ import type { Hotspot } from "./types";
 
 export const GAME_W = 960;
 export const GAME_H = 540;
+export const INTERACT_RANGE = 72;
 
 const WALL = 28;
+const SPEED = 170;
+const ARRIVE = 8;
 
 export class PlayScene extends Phaser.Scene {
   runtime!: GameRuntime;
@@ -13,11 +16,11 @@ export class PlayScene extends Phaser.Scene {
   cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
   wasd!: Record<"up" | "down" | "left" | "right", Phaser.Input.Keyboard.Key>;
   walls!: Phaser.Physics.Arcade.StaticGroup;
-  spots: { sprite: Phaser.GameObjects.Rectangle; data: Hotspot }[] = [];
-  labels: Phaser.GameObjects.Text[] = [];
+  spots: { sprite: Phaser.GameObjects.Rectangle; label: Phaser.GameObjects.Text; data: Hotspot }[] = [];
   scenery: Phaser.GameObjects.GameObject[] = [];
   nearby: Hotspot | null = null;
   keyE!: Phaser.Input.Keyboard.Key;
+  moveTarget: Phaser.Math.Vector2 | null = null;
 
   constructor() {
     super("play");
@@ -41,48 +44,156 @@ export class PlayScene extends Phaser.Scene {
     this.physics.world.setBounds(WALL, WALL, GAME_W - WALL * 2, GAME_H - WALL * 2);
     this.physics.add.collider(this.player, this.walls);
     this.input.on("pointerdown", (p: Phaser.Input.Pointer) => {
-      if (this.runtime.busy) return;
-      const hit = this.spots.find((s) => s.sprite.getBounds().contains(p.worldX, p.worldY));
-      if (hit) this.runtime.tryInteract(hit.data.id);
+      this.handlePointer(p.worldX, p.worldY);
     });
     this.runtime.notifySceneReady();
     this.rebuild();
   }
 
+  handlePointer(worldX: number, worldY: number): void {
+    if (this.runtime.busy) return;
+    const hit = this.hitHotspot(worldX, worldY);
+    if (hit) {
+      const d = Phaser.Math.Distance.Between(this.player.x, this.player.y, hit.sprite.x, hit.sprite.y);
+      if (d <= INTERACT_RANGE) {
+        this.moveTarget = null;
+        this.runtime.tryInteract(hit.data.id);
+        return;
+      }
+    }
+    this.moveTarget = new Phaser.Math.Vector2(clampX(worldX), clampY(worldY));
+  }
+
   rebuild(): void {
     if (!this.player) return;
-    const ctx = this.runtime.sceneContext();
-    this.cameras.main.setBackgroundColor(ctx.wall);
-    this.walls.clear(true, true);
-    this.spots.forEach((s) => s.sprite.destroy());
-    this.labels.forEach((l) => l.destroy());
-    this.scenery.forEach((s) => s.destroy());
+    this.moveTarget = null;
+    this.clearRoom(true);
+    this.layoutRoom(false);
+  }
+
+  refreshHotspots(): void {
+    if (!this.player) return;
+    this.clearRoom(false);
+    this.layoutRoom(true);
+  }
+
+  update(time: number): void {
+    if (!this.player?.body) return;
+    const body = this.player.body as Phaser.Physics.Arcade.Body;
+    if (this.runtime.busy) {
+      body.setVelocity(0);
+      return;
+    }
+
+    const keys = this.readKeys();
+    if (keys.vx || keys.vy) this.moveTarget = null;
+
+    let vx = keys.vx;
+    let vy = keys.vy;
+    if (!vx && !vy && this.moveTarget) {
+      const dx = this.moveTarget.x - this.player.x;
+      const dy = this.moveTarget.y - this.player.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist <= ARRIVE) {
+        this.moveTarget = null;
+        body.setVelocity(0);
+      } else {
+        vx = dx / dist;
+        vy = dy / dist;
+      }
+    }
+
+    const len = Math.hypot(vx, vy);
+    if (len) {
+      body.setVelocity((vx / len) * SPEED, (vy / len) * SPEED);
+      this.player.y += Math.sin(time / 90) * 0.15;
+    } else {
+      body.setVelocity(0);
+    }
+
+    let nearest: { spot: Hotspot; d: number } | null = null;
+    for (const s of this.spots) {
+      const d = Phaser.Math.Distance.Between(this.player.x, this.player.y, s.sprite.x, s.sprite.y);
+      s.sprite.setStrokeStyle(2, d < INTERACT_RANGE ? 0xfff2c4 : 0xf2ead8, d < INTERACT_RANGE ? 0.95 : 0.35);
+      if (d < INTERACT_RANGE && (!nearest || d < nearest.d)) nearest = { spot: s.data, d };
+    }
+    this.nearby = nearest?.spot ?? null;
+    this.runtime.ui.setHint(
+      this.nearby
+        ? `点击 / E　${this.nearby.label}`
+        : "点击地面移动 · 靠近后点击调查 · WASD · 空格继续",
+    );
+    if (Phaser.Input.Keyboard.JustDown(this.keyE) && this.nearby) {
+      this.moveTarget = null;
+      this.runtime.tryInteract(this.nearby.id);
+    }
+  }
+
+  private readKeys(): { vx: number; vy: number } {
+    let vx = 0;
+    let vy = 0;
+    if (this.cursors.left.isDown || this.wasd.left.isDown) vx -= 1;
+    if (this.cursors.right.isDown || this.wasd.right.isDown) vx += 1;
+    if (this.cursors.up.isDown || this.wasd.up.isDown) vy -= 1;
+    if (this.cursors.down.isDown || this.wasd.down.isDown) vy += 1;
+    return { vx, vy };
+  }
+
+  private hitHotspot(worldX: number, worldY: number) {
+    return (
+      this.spots.find((s) => {
+        if (s.sprite.getBounds().contains(worldX, worldY)) return true;
+        if (s.label.getBounds().contains(worldX, worldY)) return true;
+        return Phaser.Math.Distance.Between(worldX, worldY, s.sprite.x, s.sprite.y) < 42;
+      }) ?? null
+    );
+  }
+
+  private clearRoom(includeScenery: boolean): void {
+    this.spots.forEach((s) => {
+      s.sprite.destroy();
+      s.label.destroy();
+    });
     this.spots = [];
-    this.labels = [];
-    this.scenery = [];
+    if (includeScenery) {
+      this.walls.clear(true, true);
+      this.scenery.forEach((s) => s.destroy());
+      this.scenery = [];
+    }
+  }
 
-    const floor = this.add.rectangle(GAME_W / 2, GAME_H / 2, GAME_W - WALL * 2, GAME_H - WALL * 2, ctx.floor);
-    floor.setDepth(0);
-    const visualWalls = [
-      this.add.rectangle(GAME_W / 2, WALL / 2, GAME_W, WALL, ctx.wall).setDepth(1),
-      this.add.rectangle(GAME_W / 2, GAME_H - WALL / 2, GAME_W, WALL, ctx.wall).setDepth(1),
-      this.add.rectangle(WALL / 2, GAME_H / 2, WALL, GAME_H, ctx.wall).setDepth(1),
-      this.add.rectangle(GAME_W - WALL / 2, GAME_H / 2, WALL, GAME_H, ctx.wall).setDepth(1),
-    ];
-    this.scenery.push(floor, ...visualWalls);
+  private layoutRoom(keepPlayer: boolean): void {
+    const ctx = this.runtime.sceneContext();
+    const px = this.player.x;
+    const py = this.player.y;
 
-    const top = this.walls.create(GAME_W / 2, WALL / 2, "wall") as Phaser.Physics.Arcade.Sprite;
-    top.setDisplaySize(GAME_W, WALL).refreshBody().setVisible(false);
-    const bot = this.walls.create(GAME_W / 2, GAME_H - WALL / 2, "wall") as Phaser.Physics.Arcade.Sprite;
-    bot.setDisplaySize(GAME_W, WALL).refreshBody().setVisible(false);
-    const left = this.walls.create(WALL / 2, GAME_H / 2, "wall") as Phaser.Physics.Arcade.Sprite;
-    left.setDisplaySize(WALL, GAME_H).refreshBody().setVisible(false);
-    const right = this.walls.create(GAME_W - WALL / 2, GAME_H / 2, "wall") as Phaser.Physics.Arcade.Sprite;
-    right.setDisplaySize(WALL, GAME_H).refreshBody().setVisible(false);
+    if (!keepPlayer) {
+      this.cameras.main.setBackgroundColor(ctx.wall);
+      const floor = this.add.rectangle(GAME_W / 2, GAME_H / 2, GAME_W - WALL * 2, GAME_H - WALL * 2, ctx.floor);
+      floor.setDepth(0);
+      const visualWalls = [
+        this.add.rectangle(GAME_W / 2, WALL / 2, GAME_W, WALL, ctx.wall).setDepth(1),
+        this.add.rectangle(GAME_W / 2, GAME_H - WALL / 2, GAME_W, WALL, ctx.wall).setDepth(1),
+        this.add.rectangle(WALL / 2, GAME_H / 2, WALL, GAME_H, ctx.wall).setDepth(1),
+        this.add.rectangle(GAME_W - WALL / 2, GAME_H / 2, WALL, GAME_H, ctx.wall).setDepth(1),
+      ];
+      this.scenery.push(floor, ...visualWalls);
+
+      const top = this.walls.create(GAME_W / 2, WALL / 2, "wall") as Phaser.Physics.Arcade.Sprite;
+      top.setDisplaySize(GAME_W, WALL).refreshBody().setVisible(false);
+      const bot = this.walls.create(GAME_W / 2, GAME_H - WALL / 2, "wall") as Phaser.Physics.Arcade.Sprite;
+      bot.setDisplaySize(GAME_W, WALL).refreshBody().setVisible(false);
+      const left = this.walls.create(WALL / 2, GAME_H / 2, "wall") as Phaser.Physics.Arcade.Sprite;
+      left.setDisplaySize(WALL, GAME_H).refreshBody().setVisible(false);
+      const right = this.walls.create(GAME_W - WALL / 2, GAME_H / 2, "wall") as Phaser.Physics.Arcade.Sprite;
+      right.setDisplaySize(WALL, GAME_H).refreshBody().setVisible(false);
+    }
 
     const spawn = ctx.spawn;
-    this.player.setPosition(innerX(spawn.x), innerY(spawn.y));
+    if (keepPlayer) this.player.setPosition(px, py);
+    else this.player.setPosition(innerX(spawn.x), innerY(spawn.y));
     this.player.setTint(ctx.playerColor);
+    this.player.setDepth(10);
 
     for (const spot of ctx.hotspots) {
       const x = innerX(spot.x);
@@ -100,52 +211,11 @@ export class PlayScene extends Phaser.Scene {
         })
         .setOrigin(0.5)
         .setDepth(4);
-      this.spots.push({ sprite: furniture, data: spot });
-      this.labels.push(label);
+      this.spots.push({ sprite: furniture, label, data: spot });
     }
 
     this.runtime.ui.setScene(ctx.title, ctx.locationName);
     this.runtime.ui.setObjective(this.runtime.state.objective || ctx.objective);
-  }
-
-  refreshHotspots(): void {
-    this.rebuild();
-  }
-
-  update(time: number): void {
-    if (!this.player?.body) return;
-    const blocked = this.runtime.busy;
-    const body = this.player.body as Phaser.Physics.Arcade.Body;
-    if (blocked) {
-      body.setVelocity(0);
-      return;
-    }
-    const speed = 170;
-    let vx = 0;
-    let vy = 0;
-    if (this.cursors.left.isDown || this.wasd.left.isDown) vx -= 1;
-    if (this.cursors.right.isDown || this.wasd.right.isDown) vx += 1;
-    if (this.cursors.up.isDown || this.wasd.up.isDown) vy -= 1;
-    if (this.cursors.down.isDown || this.wasd.down.isDown) vy += 1;
-    const len = Math.hypot(vx, vy) || 1;
-    body.setVelocity((vx / len) * speed, (vy / len) * speed);
-    if (vx || vy) {
-      this.player.y += Math.sin(time / 90) * 0.15;
-    }
-
-    let nearest: { spot: Hotspot; d: number } | null = null;
-    for (const s of this.spots) {
-      const d = Phaser.Math.Distance.Between(this.player.x, this.player.y, s.sprite.x, s.sprite.y);
-      s.sprite.setStrokeStyle(2, d < 70 ? 0xfff2c4 : 0xf2ead8, d < 70 ? 0.95 : 0.35);
-      if (d < 70 && (!nearest || d < nearest.d)) nearest = { spot: s.data, d };
-    }
-    this.nearby = nearest?.spot ?? null;
-    this.runtime.ui.setHint(
-      this.nearby ? `E / 点击　${this.nearby.label}` : "WASD 移动 · E 调查 · 空格继续",
-    );
-    if (Phaser.Input.Keyboard.JustDown(this.keyE) && this.nearby) {
-      this.runtime.tryInteract(this.nearby.id);
-    }
   }
 
   private makeTextures(): void {
@@ -170,4 +240,12 @@ function innerX(t: number): number {
 
 function innerY(t: number): number {
   return WALL + 50 + t * (GAME_H - WALL * 2 - 100);
+}
+
+function clampX(x: number): number {
+  return Math.min(GAME_W - WALL - 18, Math.max(WALL + 18, x));
+}
+
+function clampY(y: number): number {
+  return Math.min(GAME_H - WALL - 18, Math.max(WALL + 18, y));
 }

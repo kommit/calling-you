@@ -78,6 +78,21 @@ async function sequence(ids) {
   return ui();
 }
 
+async function playerPos() {
+  return page.evaluate(() => ({
+    x: window.__game.play.player.x,
+    y: window.__game.play.player.y,
+  }));
+}
+
+async function hotspotPos(id) {
+  return page.evaluate((hotspotId) => {
+    const spot = window.__game.play.spots.find((x) => x.data.id === hotspotId);
+    if (!spot) throw new Error(`missing hotspot ${hotspotId}`);
+    return { x: spot.sprite.x, y: spot.sprite.y };
+  }, id);
+}
+
 try {
   await page.goto(BASE, { waitUntil: "networkidle0" });
   const title = await page.$eval("h1", (el) => el.textContent);
@@ -96,7 +111,37 @@ try {
   s = await advanceUntilChoiceOrIdle();
   check(!s.vn, "classroom entry can be dismissed");
 
-  s = await sequence(["circle", "to_library", "heater", "to_room", "imagine", "bed_night", "bed_morning", "door", "clock", "to_bus", "boy"]);
+  const spawn = await playerPos();
+  await interact("desk");
+  await advanceUntilChoiceOrIdle();
+  const afterDesk = await playerPos();
+  const desk = await hotspotPos("desk");
+  check(Math.hypot(afterDesk.x - desk.x, afterDesk.y - desk.y) < 50, "stay at hotspot after text");
+  check(Math.hypot(afterDesk.x - spawn.x, afterDesk.y - spawn.y) > 40, "do not snap back to spawn");
+
+  await page.evaluate(() => {
+    window.__game.play.handlePointer(720, 180);
+  });
+  await page.waitForFunction(() => {
+    const p = window.__game.play.player;
+    return Math.hypot(p.x - 720, p.y - 180) < 24;
+  });
+  const walked = await playerPos();
+  check(Math.hypot(walked.x - 720, walked.y - 180) < 24, "click-to-move reaches pointer");
+
+  await page.evaluate(() => {
+    const g = window.__game;
+    const spot = g.play.spots.find((x) => x.data.id === "circle");
+    if (!spot) throw new Error("no circle");
+    g.play.player.setPosition(spot.sprite.x, spot.sprite.y);
+    g.play.handlePointer(spot.sprite.x, spot.sprite.y);
+  });
+  await page.waitForSelector("#vn-layer:not([hidden])");
+  s = await ui();
+  check(s.line.length > 0, "click in range starts interact");
+  await advanceUntilChoiceOrIdle();
+
+  s = await sequence(["to_library", "heater", "to_room", "imagine", "bed_night", "bed_morning", "door", "clock", "to_bus", "boy"]);
   check(s.objective.includes("铃声") || s.objective.includes("巴士") || !s.ending, `reached bus: ${s.scene} / ${s.objective}`);
 
   await interact("bag");
