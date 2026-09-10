@@ -30,11 +30,35 @@ export interface Hotspot {
   x: number;
   y: number;
   kind?: "object" | "npc" | "exit";
+  slot?: string;
   once?: boolean;
   requireFlags?: string[];
   hideIfFlags?: string[];
   to?: string;
   events?: GameEvent[];
+}
+
+export interface LayoutObject {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  kind?: "object" | "npc" | "exit" | "prop";
+}
+
+export interface LocationLayout {
+  spawn?: Point;
+  objects: LayoutObject[];
+}
+
+export interface PlacedObject {
+  slot: string;
+  label: string;
+  x: number;
+  y: number;
+  kind: "object" | "npc" | "exit" | "prop";
+  active: boolean;
+  hotspot: Hotspot | null;
 }
 
 export interface SceneIR {
@@ -60,6 +84,7 @@ export interface GameIR {
   player: string;
   start: string;
   playable_sections?: number[];
+  layouts?: Record<string, LocationLayout>;
   scenes: Record<string, SceneIR>;
   endings: Record<string, Ending>;
 }

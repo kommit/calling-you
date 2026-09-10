@@ -16,6 +16,10 @@
       "type": "array",
       "items": { "type": "integer" }
     },
+    "layouts": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/layout" }
+    },
     "scenes": {
       "type": "object",
       "minProperties": 1,
@@ -56,6 +60,30 @@
         "y": { "type": "number", "minimum": 0, "maximum": 1 }
       }
     },
+    "layout": {
+      "type": "object",
+      "required": ["objects"],
+      "additionalProperties": true,
+      "properties": {
+        "spawn": { "$ref": "#/definitions/point" },
+        "objects": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/layoutObject" }
+        }
+      }
+    },
+    "layoutObject": {
+      "type": "object",
+      "required": ["id", "label", "x", "y"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "kind": { "enum": ["object", "npc", "exit", "prop"] }
+      }
+    },
     "hotspot": {
       "type": "object",
       "required": ["id", "label", "x", "y"],
@@ -67,6 +95,7 @@
         "y": { "type": "number", "minimum": 0, "maximum": 1 },
         "kind": { "enum": ["object", "npc", "exit"] },
         "once": { "type": "boolean" },
+        "slot": { "type": "string" },
         "requireFlags": {
           "type": "array",
           "items": { "type": "string" }

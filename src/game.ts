@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { PlayScene, GAME_H, GAME_W, INTERACT_RANGE } from "./PlayScene";
 import { clearSave, freshState, hasSave, loadSave, writeSave } from "./save";
-import type { GameEvent, GameIR, GameState, Hotspot, StoryBible } from "./types";
+import type { GameEvent, GameIR, GameState, Hotspot, PlacedObject, StoryBible } from "./types";
 import { UI } from "./ui";
 
 export class GameRuntime {
@@ -53,6 +53,7 @@ export class GameRuntime {
     const scene = this.ir.scenes[this.state.scene];
     const loc = this.locations.get(scene.location);
     const player = this.characters.get(this.ir.player);
+    const locLayout = this.ir.layouts?.[scene.location];
     return {
       title: scene.title ?? scene.id,
       locationName: loc?.name ?? scene.location,
@@ -61,22 +62,57 @@ export class GameRuntime {
       wall: loc?.palette.wall ?? 0x223322,
       accent: loc?.palette.accent ?? 0xc4b48a,
       playerColor: hex(player?.color ?? "#c9a4b0"),
-      spawn: scene.spawn ?? { x: 0.5, y: 0.85 },
-      hotspots: this.visibleHotspots(),
+      spawn: scene.spawn ?? locLayout?.spawn ?? { x: 0.5, y: 0.85 },
+      placed: this.placedObjects(),
     };
   }
 
-  visibleHotspots(): Hotspot[] {
+  placedObjects(): PlacedObject[] {
     const scene = this.ir.scenes[this.state.scene];
-    return (scene.hotspots ?? []).filter((h) => this.hotspotVisible(h));
+    const layout = this.ir.layouts?.[scene.location];
+    if (!layout) {
+      return (scene.hotspots ?? []).map((h) => {
+        const active = this.hotspotActive(h);
+        return {
+          slot: h.slot ?? h.id,
+          label: h.label,
+          x: h.x,
+          y: h.y,
+          kind: h.kind ?? "object",
+          active,
+          hotspot: active ? h : null,
+        };
+      });
+    }
+    return layout.objects.map((obj) => {
+      const candidates = (scene.hotspots ?? []).filter((h) => (h.slot ?? h.id) === obj.id);
+      const hotspot = candidates.find((h) => this.hotspotActive(h)) ?? null;
+      const kind = obj.kind ?? "object";
+      return {
+        slot: obj.id,
+        label: hotspot?.label ?? obj.label,
+        x: obj.x,
+        y: obj.y,
+        kind,
+        active: Boolean(hotspot) && kind !== "prop",
+        hotspot,
+      };
+    });
+  }
+
+  visibleHotspots(): Hotspot[] {
+    return this.placedObjects()
+      .map((p) => p.hotspot)
+      .filter((h): h is Hotspot => Boolean(h));
   }
 
   tryInteract(id: string): void {
     if (this.busy) return;
-    const spot = this.visibleHotspots().find((h) => h.id === id);
+    const placed = this.placedObjects().find((p) => p.active && (p.hotspot?.id === id || p.slot === id));
+    const spot = placed?.hotspot;
     if (!spot) return;
     if (this.play) {
-      const sprite = this.play.spots.find((s) => s.data.id === id)?.sprite;
+      const sprite = this.play.spots.find((s) => s.data.id === id || s.slot === id)?.sprite;
       if (sprite) {
         const d = Phaser.Math.Distance.Between(this.play.player.x, this.play.player.y, sprite.x, sprite.y);
         if (d > INTERACT_RANGE) return;
@@ -171,7 +207,7 @@ export class GameRuntime {
     });
   }
 
-  private hotspotVisible(h: Hotspot): boolean {
+  hotspotActive(h: Hotspot): boolean {
     if (h.requireFlags?.some((f) => !this.state.flags[f])) return false;
     if (h.hideIfFlags?.some((f) => this.state.flags[f])) return false;
     if (h.once && this.state.flags[`hotspot:${this.state.scene}:${h.id}`]) return false;

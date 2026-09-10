@@ -89,11 +89,29 @@ for (const [id, scene] of Object.entries(ir.scenes)) {
     fail(`scene ${id} location "${scene.location}" not in bible`);
   }
   walkEvents(scene.entry, `scenes.${id}.entry`);
+  const layout = ir.layouts?.[scene.location];
+  if (ir.layouts && !layout) {
+    fail(`scene ${id} location "${scene.location}" has no layouts entry`);
+  }
   for (const spot of scene.hotspots ?? []) {
     walkEvents(spot.events, `scenes.${id}.hotspots.${spot.id}.events`);
     if (spot.to && !ir.scenes[spot.to]) {
       fail(`scene ${id} hotspot ${spot.id} to missing scene "${spot.to}"`);
     }
+    if (layout) {
+      const slot = spot.slot ?? spot.id;
+      if (!layout.objects.some((obj) => obj.id === slot)) {
+        fail(`scene ${id} hotspot ${spot.id} slot "${slot}" not in layouts.${scene.location}`);
+      }
+    }
+  }
+}
+
+if (ir.layouts) {
+  for (const [locId, layout] of Object.entries(ir.layouts)) {
+    const ids = (layout.objects ?? []).map((o) => o.id);
+    const dup = ids.find((id, i) => ids.indexOf(id) !== i);
+    if (dup) fail(`layouts.${locId} duplicate object "${dup}"`);
   }
 }
 

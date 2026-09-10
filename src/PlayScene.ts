@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import type { GameRuntime } from "./game";
-import type { Hotspot } from "./types";
+import type { Hotspot, PlacedObject } from "./types";
 
 export const GAME_W = 960;
 export const GAME_H = 540;
@@ -16,7 +16,13 @@ export class PlayScene extends Phaser.Scene {
   cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
   wasd!: Record<"up" | "down" | "left" | "right", Phaser.Input.Keyboard.Key>;
   walls!: Phaser.Physics.Arcade.StaticGroup;
-  spots: { sprite: Phaser.GameObjects.Rectangle; label: Phaser.GameObjects.Text; data: Hotspot }[] = [];
+  spots: {
+    sprite: Phaser.GameObjects.Rectangle;
+    label: Phaser.GameObjects.Text;
+    data: Hotspot;
+    slot: string;
+    active: boolean;
+  }[] = [];
   scenery: Phaser.GameObjects.GameObject[] = [];
   nearby: Hotspot | null = null;
   keyE!: Phaser.Input.Keyboard.Key;
@@ -53,7 +59,7 @@ export class PlayScene extends Phaser.Scene {
   handlePointer(worldX: number, worldY: number): void {
     if (this.runtime.busy) return;
     const hit = this.hitHotspot(worldX, worldY);
-    if (hit) {
+    if (hit?.active) {
       const d = Phaser.Math.Distance.Between(this.player.x, this.player.y, hit.sprite.x, hit.sprite.y);
       if (d <= INTERACT_RANGE) {
         this.moveTarget = null;
@@ -114,6 +120,10 @@ export class PlayScene extends Phaser.Scene {
     let nearest: { spot: Hotspot; d: number } | null = null;
     for (const s of this.spots) {
       const d = Phaser.Math.Distance.Between(this.player.x, this.player.y, s.sprite.x, s.sprite.y);
+      if (!s.active) {
+        s.sprite.setStrokeStyle(1, 0x6a6560, 0.22);
+        continue;
+      }
       s.sprite.setStrokeStyle(2, d < INTERACT_RANGE ? 0xfff2c4 : 0xf2ead8, d < INTERACT_RANGE ? 0.95 : 0.35);
       if (d < INTERACT_RANGE && (!nearest || d < nearest.d)) nearest = { spot: s.data, d };
     }
@@ -195,27 +205,68 @@ export class PlayScene extends Phaser.Scene {
     this.player.setTint(ctx.playerColor);
     this.player.setDepth(10);
 
-    for (const spot of ctx.hotspots) {
-      const x = innerX(spot.x);
-      const y = innerY(spot.y);
-      const color = spot.kind === "exit" ? ctx.accent : spot.kind === "npc" ? 0xb08a7a : 0x6d7c88;
-      const furniture = this.add.rectangle(x, y + 10, 70, 36, color, 0.55);
-      furniture.setStrokeStyle(2, 0xf2ead8, 0.35);
-      furniture.setDepth(2);
-      const label = this.add
-        .text(x, y - 28, spot.label, {
-          fontFamily: '"Noto Sans SC","Microsoft YaHei",sans-serif',
-          fontSize: "13px",
-          color: "#f4efe6",
-          align: "center",
-        })
-        .setOrigin(0.5)
-        .setDepth(4);
-      this.spots.push({ sprite: furniture, label, data: spot });
+    for (const placed of ctx.placed) {
+      this.drawPlaced(placed, ctx, keepPlayer);
     }
 
     this.runtime.ui.setScene(ctx.title, ctx.locationName);
     this.runtime.ui.setObjective(this.runtime.state.objective || ctx.objective);
+  }
+
+  private drawPlaced(
+    placed: PlacedObject,
+    ctx: { accent: number },
+    keepPlayer: boolean,
+  ): void {
+    const x = innerX(placed.x);
+    const y = innerY(placed.y);
+    const kind = placed.kind;
+    const w = kind === "exit" ? 40 : kind === "npc" ? 54 : kind === "prop" ? 86 : 70;
+    const h = kind === "exit" ? 64 : kind === "npc" ? 48 : kind === "prop" ? 28 : 36;
+    const base =
+      kind === "exit" ? ctx.accent : kind === "npc" ? 0xb08a7a : kind === "prop" ? 0x4a524c : 0x6d7c88;
+    const active = placed.active;
+    const fillAlpha = kind === "prop" ? 0.16 : active ? 0.58 : 0.2;
+    const furniture = this.add.rectangle(x, y + 10, w, h, active ? base : 0x3a3a38, fillAlpha);
+    furniture.setStrokeStyle(kind === "prop" ? 1 : 2, active ? 0xf2ead8 : 0x6a6560, active ? 0.35 : 0.2);
+    furniture.setDepth(kind === "prop" ? 1 : 2);
+
+    if (kind === "prop") {
+      if (keepPlayer) {
+        furniture.destroy();
+        return;
+      }
+      const label = this.add
+        .text(x, y - 18, placed.label, {
+          fontFamily: '"Noto Sans SC","Microsoft YaHei",sans-serif',
+          fontSize: "11px",
+          color: "#6a6560",
+          align: "center",
+        })
+        .setOrigin(0.5)
+        .setDepth(3);
+      this.scenery.push(furniture, label);
+      return;
+    }
+
+    const label = this.add
+      .text(x, y - 28, placed.label, {
+        fontFamily: '"Noto Sans SC","Microsoft YaHei",sans-serif',
+        fontSize: "13px",
+        color: active ? "#f4efe6" : "#8a8478",
+        align: "center",
+      })
+      .setOrigin(0.5)
+      .setDepth(4);
+    const data: Hotspot =
+      placed.hotspot ?? {
+        id: placed.slot,
+        label: placed.label,
+        x: placed.x,
+        y: placed.y,
+        kind,
+      };
+    this.spots.push({ sprite: furniture, label, data, slot: placed.slot, active });
   }
 
   private makeTextures(): void {

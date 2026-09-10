@@ -12,6 +12,396 @@
     4,
     5
   ],
+  "layouts": {
+    "classroom": {
+      "spawn": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "objects": [
+        {
+          "id": "blackboard",
+          "label": "黑板",
+          "x": 0.5,
+          "y": 0.1,
+          "kind": "prop"
+        },
+        {
+          "id": "windows",
+          "label": "窗",
+          "x": 0.12,
+          "y": 0.22,
+          "kind": "prop"
+        },
+        {
+          "id": "circle",
+          "label": "同学们的圈子",
+          "x": 0.74,
+          "y": 0.34,
+          "kind": "npc"
+        },
+        {
+          "id": "desk",
+          "label": "自己的座位",
+          "x": 0.32,
+          "y": 0.6,
+          "kind": "object"
+        },
+        {
+          "id": "to_library",
+          "label": "走廊",
+          "x": 0.9,
+          "y": 0.52,
+          "kind": "exit"
+        }
+      ]
+    },
+    "library": {
+      "spawn": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "objects": [
+        {
+          "id": "shelves",
+          "label": "书架",
+          "x": 0.78,
+          "y": 0.22,
+          "kind": "prop"
+        },
+        {
+          "id": "books",
+          "label": "短篇小说",
+          "x": 0.58,
+          "y": 0.38,
+          "kind": "object"
+        },
+        {
+          "id": "heater",
+          "label": "暖气旁边的桌子",
+          "x": 0.24,
+          "y": 0.48,
+          "kind": "object"
+        },
+        {
+          "id": "to_room",
+          "label": "校门",
+          "x": 0.9,
+          "y": 0.74,
+          "kind": "exit"
+        }
+      ]
+    },
+    "ryoko_room": {
+      "spawn": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "objects": [
+        {
+          "id": "clock",
+          "label": "墙上的钟",
+          "x": 0.68,
+          "y": 0.26,
+          "kind": "object"
+        },
+        {
+          "id": "door",
+          "label": "房门",
+          "x": 0.88,
+          "y": 0.32,
+          "kind": "npc"
+        },
+        {
+          "id": "flyers",
+          "label": "手机宣传单",
+          "x": 0.3,
+          "y": 0.4,
+          "kind": "object"
+        },
+        {
+          "id": "mind_phone",
+          "label": "想象中的手机",
+          "x": 0.56,
+          "y": 0.46,
+          "kind": "object"
+        },
+        {
+          "id": "bed",
+          "label": "床",
+          "x": 0.22,
+          "y": 0.74,
+          "kind": "object"
+        },
+        {
+          "id": "to_bus",
+          "label": "出门",
+          "x": 0.9,
+          "y": 0.78,
+          "kind": "exit"
+        }
+      ]
+    },
+    "bus": {
+      "spawn": {
+        "x": 0.5,
+        "y": 0.82
+      },
+      "objects": [
+        {
+          "id": "seats",
+          "label": "空座位",
+          "x": 0.16,
+          "y": 0.72,
+          "kind": "prop"
+        },
+        {
+          "id": "window",
+          "label": "蒙雾的车窗",
+          "x": 0.22,
+          "y": 0.32,
+          "kind": "object"
+        },
+        {
+          "id": "purple_girl",
+          "label": "邻座",
+          "x": 0.32,
+          "y": 0.48,
+          "kind": "npc"
+        },
+        {
+          "id": "boy",
+          "label": "前座的男生",
+          "x": 0.48,
+          "y": 0.36,
+          "kind": "npc"
+        },
+        {
+          "id": "bag",
+          "label": "膝上的书包",
+          "x": 0.52,
+          "y": 0.68,
+          "kind": "object"
+        },
+        {
+          "id": "mind_phone",
+          "label": "脑内电话",
+          "x": 0.62,
+          "y": 0.4,
+          "kind": "object"
+        },
+        {
+          "id": "door",
+          "label": "车门",
+          "x": 0.9,
+          "y": 0.76,
+          "kind": "exit"
+        }
+      ]
+    },
+    "home_living": {
+      "spawn": {
+        "x": 0.5,
+        "y": 0.84
+      },
+      "objects": [
+        {
+          "id": "tv",
+          "label": "电视",
+          "x": 0.18,
+          "y": 0.22,
+          "kind": "prop"
+        },
+        {
+          "id": "landline",
+          "label": "客厅的电话",
+          "x": 0.22,
+          "y": 0.38,
+          "kind": "object"
+        },
+        {
+          "id": "kotatsu",
+          "label": "被炉",
+          "x": 0.46,
+          "y": 0.56,
+          "kind": "object"
+        },
+        {
+          "id": "mind_phone",
+          "label": "脑内电话",
+          "x": 0.72,
+          "y": 0.42,
+          "kind": "object"
+        },
+        {
+          "id": "exit",
+          "label": "门口",
+          "x": 0.9,
+          "y": 0.76,
+          "kind": "exit"
+        }
+      ]
+    },
+    "convenience_store": {
+      "spawn": {
+        "x": 0.5,
+        "y": 0.82
+      },
+      "objects": [
+        {
+          "id": "counter",
+          "label": "收银台",
+          "x": 0.22,
+          "y": 0.7,
+          "kind": "prop"
+        },
+        {
+          "id": "racks",
+          "label": "货架",
+          "x": 0.8,
+          "y": 0.28,
+          "kind": "prop"
+        },
+        {
+          "id": "magazine",
+          "label": "周刊少年星期天",
+          "x": 0.5,
+          "y": 0.42,
+          "kind": "object"
+        }
+      ]
+    },
+    "airport_stop": {
+      "spawn": {
+        "x": 0.5,
+        "y": 0.82
+      },
+      "objects": [
+        {
+          "id": "shelter",
+          "label": "候车亭",
+          "x": 0.22,
+          "y": 0.3,
+          "kind": "prop"
+        },
+        {
+          "id": "sidewalk",
+          "label": "人行道",
+          "x": 0.5,
+          "y": 0.45,
+          "kind": "object"
+        },
+        {
+          "id": "road",
+          "label": "马路",
+          "x": 0.5,
+          "y": 0.82,
+          "kind": "prop"
+        }
+      ]
+    },
+    "hospital": {
+      "spawn": {
+        "x": 0.5,
+        "y": 0.84
+      },
+      "objects": [
+        {
+          "id": "light",
+          "label": "坏掉的灯",
+          "x": 0.5,
+          "y": 0.14,
+          "kind": "prop"
+        },
+        {
+          "id": "window",
+          "label": "走廊窗",
+          "x": 0.16,
+          "y": 0.28,
+          "kind": "prop"
+        },
+        {
+          "id": "sofa",
+          "label": "积灰的沙发",
+          "x": 0.48,
+          "y": 0.5,
+          "kind": "object"
+        }
+      ]
+    },
+    "junkyard": {
+      "spawn": {
+        "x": 0.5,
+        "y": 0.84
+      },
+      "objects": [
+        {
+          "id": "fence",
+          "label": "铁丝网",
+          "x": 0.5,
+          "y": 0.14,
+          "kind": "prop"
+        },
+        {
+          "id": "snow",
+          "label": "积雪",
+          "x": 0.2,
+          "y": 0.72,
+          "kind": "prop"
+        },
+        {
+          "id": "cabinet",
+          "label": "锈迹斑斑的柜子",
+          "x": 0.5,
+          "y": 0.42,
+          "kind": "object"
+        },
+        {
+          "id": "mind_phone",
+          "label": "脑内电话",
+          "x": 0.72,
+          "y": 0.6,
+          "kind": "object"
+        },
+        {
+          "id": "exit",
+          "label": "离开",
+          "x": 0.9,
+          "y": 0.76,
+          "kind": "exit"
+        }
+      ]
+    },
+    "university": {
+      "spawn": {
+        "x": 0.5,
+        "y": 0.82
+      },
+      "objects": [
+        {
+          "id": "sink",
+          "label": "水槽",
+          "x": 0.26,
+          "y": 0.64,
+          "kind": "prop"
+        },
+        {
+          "id": "dishes",
+          "label": "碗碟",
+          "x": 0.74,
+          "y": 0.3,
+          "kind": "prop"
+        },
+        {
+          "id": "mind_phone",
+          "label": "积灰的白手机",
+          "x": 0.5,
+          "y": 0.45,
+          "kind": "object"
+        }
+      ]
+    }
+  },
   "scenes": {
     "classroom": {
       "id": "classroom",
@@ -278,7 +668,8 @@
               "type": "objective",
               "text": "睡一觉，让冬天过去一点"
             }
-          ]
+          ],
+          "slot": "mind_phone"
         },
         {
           "id": "bed_night",
@@ -312,7 +703,8 @@
               "type": "objective",
               "text": "我的手机……放到哪里去了？"
             }
-          ]
+          ],
+          "slot": "bed"
         },
         {
           "id": "bed_morning",
@@ -346,7 +738,8 @@
               "type": "objective",
               "text": "门外有脚步声"
             }
-          ]
+          ],
+          "slot": "bed"
         },
         {
           "id": "door",
@@ -738,7 +1131,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "slot": "door"
         }
       ]
     },
@@ -1037,7 +1431,8 @@
               "type": "objective",
               "text": "等真也打来"
             }
-          ]
+          ],
+          "slot": "mind_phone"
         },
         {
           "id": "wait",
@@ -1107,7 +1502,8 @@
               "type": "objective",
               "text": "去便利店。电话不要挂。"
             }
-          ]
+          ],
+          "slot": "kotatsu"
         },
         {
           "id": "to_store",
@@ -1124,7 +1520,8 @@
               "type": "narration",
               "text": "十分钟后，我把自行车停在便利店旁。四周漆黑，店里被日光灯照得通亮。脑里的电话一直连着。"
             }
-          ]
+          ],
+          "slot": "exit"
         }
       ]
     },
@@ -1321,7 +1718,8 @@
               "type": "objective",
               "text": "也许，可以见一面"
             }
-          ]
+          ],
+          "slot": "kotatsu"
         },
         {
           "id": "decide_meet",
@@ -1397,7 +1795,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "slot": "mind_phone"
         },
         {
           "id": "landline",
@@ -1531,7 +1930,8 @@
               "type": "objective",
               "text": "翌日，去机场"
             }
-          ]
+          ],
+          "slot": "mind_phone"
         },
         {
           "id": "to_airport",
@@ -1548,7 +1948,8 @@
               "type": "narration",
               "text": "因为堵车，巴士迟到了。车厢里挤得连苍蝇都飞不进去，全是去机场的人。"
             }
-          ]
+          ],
+          "slot": "exit"
         }
       ]
     },
@@ -1676,7 +2077,8 @@
               "type": "objective",
               "text": "车终于动了。到站后下车。"
             }
-          ]
+          ],
+          "slot": "mind_phone"
         },
         {
           "id": "arrive",
@@ -1704,7 +2106,8 @@
               "speaker": "shinya",
               "text": "知道了。如果我没在车站，你就告诉我要去的地方。"
             }
-          ]
+          ],
+          "slot": "door"
         }
       ]
     },
@@ -2196,7 +2599,8 @@
               "type": "objective",
               "text": "几年过去了"
             }
-          ]
+          ],
+          "slot": "mind_phone"
         },
         {
           "id": "years_later",
@@ -2214,7 +2618,8 @@
               "text": "几年过去了。我经历了很多，也交了朋友。进大学以后，我买了真正的手机。",
               "source_id": "s5_years"
             }
-          ]
+          ],
+          "slot": "exit"
         }
       ]
     },
@@ -2294,7 +2699,8 @@
               "type": "ending",
               "id": "true_end"
             }
-          ]
+          ],
+          "slot": "mind_phone"
         }
       ]
     }

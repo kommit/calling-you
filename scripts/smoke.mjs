@@ -47,8 +47,9 @@ async function advanceUntilChoiceOrIdle() {
 async function interact(id) {
   await page.evaluate((hotspotId) => {
     const g = window.__game;
-    const spot = g.play.spots.find((x) => x.data.id === hotspotId);
+    const spot = g.play.spots.find((x) => x.data.id === hotspotId || x.slot === hotspotId);
     if (!spot) throw new Error(`missing hotspot ${hotspotId} in ${g.state.scene}`);
+    if (!spot.active) throw new Error(`hotspot ${hotspotId} is dimmed in ${g.state.scene}`);
     g.play.player.setPosition(spot.sprite.x, spot.sprite.y);
     g.tryInteract(hotspotId);
   }, id);
@@ -104,10 +105,21 @@ async function playerPos() {
 
 async function hotspotPos(id) {
   return page.evaluate((hotspotId) => {
-    const spot = window.__game.play.spots.find((x) => x.data.id === hotspotId);
+    const spot = window.__game.play.spots.find((x) => x.data.id === hotspotId || x.slot === hotspotId);
     if (!spot) throw new Error(`missing hotspot ${hotspotId}`);
     return { x: spot.sprite.x, y: spot.sprite.y };
   }, id);
+}
+
+async function listedSpots() {
+  return page.evaluate(() =>
+    window.__game.play.spots.map((s) => ({
+      id: s.data.id,
+      slot: s.slot,
+      active: s.active,
+      label: s.data.label,
+    })),
+  );
 }
 
 try {
@@ -127,6 +139,17 @@ try {
   await page.click("#btn-source-close");
   s = await advanceUntilChoiceOrIdle();
   check(!s.vn, "classroom entry can be dismissed");
+
+  const classroomSpots = await listedSpots();
+  check(classroomSpots.length >= 3, `classroom layout has ${classroomSpots.length} objects`);
+  check(
+    classroomSpots.some((sp) => (sp.id === "to_library" || sp.slot === "to_library") && !sp.active),
+    "library exit is visible but dimmed before circle",
+  );
+  check(
+    classroomSpots.some((sp) => sp.id === "desk" && sp.active),
+    "desk is interactable in classroom",
+  );
 
   const spawn = await playerPos();
   await interact("desk");
@@ -148,7 +171,7 @@ try {
 
   await page.evaluate(() => {
     const g = window.__game;
-    const spot = g.play.spots.find((x) => x.data.id === "circle");
+    const spot = g.play.spots.find((x) => x.data.id === "circle" || x.slot === "circle");
     if (!spot) throw new Error("no circle");
     g.play.player.setPosition(spot.sprite.x, spot.sprite.y);
     g.play.handlePointer(spot.sprite.x, spot.sprite.y);
@@ -158,8 +181,22 @@ try {
   check(s.line.length > 0, "click in range starts interact");
   await advanceUntilChoiceOrIdle();
 
-  s = await sequence(["to_library", "heater", "to_room", "imagine", "bed_night", "bed_morning", "door", "clock", "to_bus", "boy"]);
+  s = await sequence(["to_library", "heater", "to_room", "imagine", "bed_night", "bed_morning", "door", "clock", "to_bus"]);
   check(s.objective.includes("铃声") || s.objective.includes("巴士") || !s.ending, `reached bus: ${s.scene} / ${s.objective}`);
+
+  const busSpots = await listedSpots();
+  check(
+    busSpots.some((sp) => (sp.id === "bag" || sp.slot === "bag") && !sp.active),
+    "bag is visible but dimmed before other phone",
+  );
+  check(
+    busSpots.some((sp) => (sp.id === "boy" || sp.slot === "boy") && sp.active),
+    "boy is interactable on the bus",
+  );
+  check(busSpots.length >= 5, `bus layout stays complete: ${busSpots.length} objects`);
+
+  await interact("boy");
+  s = await advanceUntilChoiceOrIdle();
 
   await interact("bag");
   s = await advanceUntilChoiceOrIdle();
