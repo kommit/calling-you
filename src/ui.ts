@@ -35,7 +35,18 @@ export class UI {
     document.querySelector("#btn-source-close")?.addEventListener("click", () => {
       this.sourcePanel.hidden = true;
     });
-    this.vn.addEventListener("click", () => this.tryAdvance());
+    let pressedAdvance: (() => void) | null = null;
+    document.addEventListener("pointerdown", () => {
+      pressedAdvance = this.advance;
+    }, { capture: true });
+    document.addEventListener("click", (e) => {
+      // A map press can open a dialogue before the browser dispatches its click.
+      const sameLine = e.detail === 0 || pressedAdvance === this.advance;
+      pressedAdvance = null;
+      if (!sameLine || !this.sourcePanel.hidden) return;
+      if (e.target instanceof Element && e.target.closest("button, a")) return;
+      this.tryAdvance();
+    });
     window.addEventListener("keydown", (e) => {
       if (e.key === " " || e.key === "Enter" || e.key === "z" || e.key === "Z") {
         if (!this.vn.hidden && this.choices.hidden) {

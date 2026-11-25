@@ -52,16 +52,15 @@ export class GameRuntime {
   sceneContext() {
     const scene = this.ir.scenes[this.state.scene];
     const loc = this.locations.get(scene.location);
-    const player = this.characters.get(this.ir.player);
     const locLayout = this.ir.layouts?.[scene.location];
     return {
       title: scene.title ?? scene.id,
+      locationId: scene.location,
       locationName: loc?.name ?? scene.location,
       objective: scene.objective ?? "",
       floor: loc?.palette.floor ?? 0x445544,
       wall: loc?.palette.wall ?? 0x223322,
       accent: loc?.palette.accent ?? 0xc4b48a,
-      playerColor: hex(player?.color ?? "#c9a4b0"),
       spawn: scene.spawn ?? locLayout?.spawn ?? { x: 0.5, y: 0.85 },
       placed: this.placedObjects(),
     };

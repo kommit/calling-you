@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "art_direction": {
+    "project": "只有你听到",
+    "camera": "Steep three-quarter top-down view for a 2D RPG",
+    "canvas_px": [960, 540],
+    "palette": "Frosted blue daylight, muted honey wood, sage green and dusty rose",
+    "treatment": "Painterly pixel textures for rooms, compact dark silhouettes for sprites"
+  },
+  "source": {
+    "kind": "ai-generated",
+    "tool": "Built-in OpenAI ImageGen",
+    "license": "Generated for the project's private prototype. No third-party asset pack used."
+  },
+  "assets": [
+    {
+      "id": "classroom",
+      "path": "classroom.png",
+      "role": "Opaque background for the classroom layout",
+      "size_px": [960, 540],
+      "alpha": false,
+      "collision": "Separate from artwork",
+      "source_id": "exec-b389319f-24eb-4798-9199-0e12b7c731ef",
+      "prompt": "Winter classroom in an early-2000s Japanese high school, steep three-quarter top-down RPG camera, frosted windows, chalkboard, clustered desks, solitary desk and side door. Full-bleed 16:9 with open lower floor and no characters or UI.",
+      "postprocess": "Fit and resample to 960 × 540",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "library",
+      "path": "library.png",
+      "role": "Opaque background for the library layout",
+      "size_px": [960, 540],
+      "alpha": false,
+      "collision": "Separate from artwork",
+      "source_id": "exec-d9f658d5-eac6-4a2a-8ed3-7077ef02d3e1",
+      "prompt": "Match the classroom's camera, lighting and textures. Render a school library with wooden shelves, a book display, a reading table by the radiator and a side door. Full-bleed 16:9 with open walking paths, no characters or UI.",
+      "postprocess": "Fit and resample to 960 × 540",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ryoko_room",
+      "path": "ryoko_room.png",
+      "role": "Opaque background for Ryoko's bedroom layout",
+      "size_px": [960, 540],
+      "alpha": false,
+      "collision": "Separate from artwork",
+      "source_id": "exec-4f348e22-9a33-49a5-a524-fb39c0527611",
+      "source_reference": "library",
+      "prompt": "Match the library's camera and winter pixel-art treatment. Show Ryoko's bedroom with a bed and loose books, flip-phone brochures on the desk, a wall clock and an unobstructed route to the bedroom door.",
+      "postprocess": "Fit and resample to 960 × 540",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ryoko-idle",
+      "path": "ryoko-idle.png",
+      "role": "Player idle sprite sheet",
+      "size_px": [256, 64],
+      "alpha": true,
+      "frame_size_px": [64, 64],
+      "frame_order": ["south", "west", "east", "north"],
+      "foot_anchor_px": [32, 60],
+      "filtering": "nearest",
+      "collision": "Separate foot collider",
+      "source_id": "exec-584a92a6-9454-46ef-b263-51d859105b14",
+      "prompt": "Four isolated idle poses of Ryoko in the same RPG style, in one transparent row. Chin-length dark hair, navy winter uniform, dusty-rose scarf, school satchel and small animal charm. Front, left, right and back views with matching proportions.",
+      "postprocess": "Clean low-alpha specks, slice, resize at shared scale and align the feet",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ryoko-walk",
+      "path": "ryoko-walk.png",
+      "role": "Player walking contact poses",
+      "size_px": [256, 128],
+      "alpha": true,
+      "frame_size_px": [64, 64],
+      "frame_order": ["south", "west", "east", "north", "south", "west", "east", "north"],
+      "foot_anchor_px": [32, 60],
+      "filtering": "nearest",
+      "source_id": "exec-1e7268e5-d313-431f-9ad0-fb091909cea6",
+      "source_reference": "ryoko-idle",
+      "prompt": "Preserve Ryoko's exact idle sprite style, camera, hair, clothes, scarf and satchel. Generate two opposing walking contact poses in each of the four directions on a transparent 4 × 2 grid.",
+      "postprocess": "Slice eight frames, clean low-alpha specks, resize and align head centers and foot baselines",
+      "technical_checks_passed": true
+    }
+  ],
+  "review": {
+    "native_scale_reviewed": true,
+    "in_engine_reviewed": true
+  }
+}

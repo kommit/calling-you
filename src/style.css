@@ -136,6 +136,10 @@ button:disabled {
   height: 100% !important;
 }
 
+#stage:has(#vn-layer:not([hidden])) #game-root {
+  pointer-events: none;
+}
+
 #phone-layer {
   position: absolute;
   right: 18px;

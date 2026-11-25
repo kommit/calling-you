@@ -160,14 +160,14 @@ try {
   check(Math.hypot(afterDesk.x - spawn.x, afterDesk.y - spawn.y) > 40, "do not snap back to spawn");
 
   await page.evaluate(() => {
-    window.__game.play.handlePointer(720, 180);
+    window.__game.play.handlePointer(610, 410);
   });
   await page.waitForFunction(() => {
     const p = window.__game.play.player;
-    return Math.hypot(p.x - 720, p.y - 180) < 24;
+    return Math.hypot(p.x - 610, p.y - 410) < 24;
   });
   const walked = await playerPos();
-  check(Math.hypot(walked.x - 720, walked.y - 180) < 24, "click-to-move reaches pointer");
+  check(Math.hypot(walked.x - 610, walked.y - 410) < 24, "click-to-move reaches pointer");
 
   await page.evaluate(() => {
     const g = window.__game;

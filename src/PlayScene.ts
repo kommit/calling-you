@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import type { GameRuntime } from "./game";
-import type { Hotspot, PlacedObject } from "./types";
+import type { Hotspot, PlacedObject, Point } from "./types";
 
 export const GAME_W = 960;
 export const GAME_H = 540;
@@ -9,6 +9,67 @@ export const INTERACT_RANGE = 72;
 const WALL = 28;
 const SPEED = 170;
 const ARRIVE = 8;
+const ART_PATH = `${import.meta.env.BASE_URL}art/calling-you/`;
+const RYOKO_IDLE = "ryoko-idle";
+const RYOKO_WALK = "ryoko-walk";
+const FRAME_SIZE = 64;
+const FOOT_Y = 60;
+const FOOT_RADIUS = 7;
+const FACING = { down: 0, left: 1, right: 2, up: 3 } as const;
+
+type WorldRect = [x: number, y: number, width: number, height: number];
+type RoomMarker = Point & { hitArea?: WorldRect };
+
+// Positions and furniture footprints are measured on the 960×540 background art.
+const ROOM_ART: Partial<Record<string, {
+  markers: Record<string, RoomMarker>;
+  obstacles: WorldRect[];
+}>> = {
+  classroom: {
+    markers: {
+      desk: { x: 293, y: 411 },
+      circle: { x: 705, y: 321 },
+      to_library: { x: 911, y: 326 },
+    },
+    obstacles: [
+      [28, 28, 842, 147],
+      [860, 28, 72, 270],
+      [438, 161, 83, 53],
+      [626, 171, 155, 133],
+      [251, 324, 82, 73],
+    ],
+  },
+  library: {
+    markers: {
+      heater: { x: 230, y: 346 },
+      books: { x: 600, y: 307 },
+      to_room: { x: 912, y: 378 },
+    },
+    obstacles: [
+      [28, 28, 850, 157],
+      [842, 28, 90, 280],
+      [175, 232, 111, 95],
+      [505, 216, 194, 75],
+    ],
+  },
+  ryoko_room: {
+    markers: {
+      flyers: { x: 309, y: 291, hitArea: [260, 159, 101, 48] },
+      bed: { x: 253, y: 404, hitArea: [98, 290, 147, 180] },
+      clock: { x: 640, y: 206, hitArea: [606, 48, 68, 69] },
+      mind_phone: { x: 461, y: 250 },
+      door: { x: 886, y: 267 },
+      to_bus: { x: 888, y: 365 },
+    },
+    obstacles: [
+      [28, 28, 832, 155],
+      [860, 28, 72, 193],
+      [914, 221, 18, 190],
+      [230, 174, 137, 98],
+      [96, 293, 109, 177],
+    ],
+  },
+};
 
 export class PlayScene extends Phaser.Scene {
   runtime!: GameRuntime;
@@ -22,14 +83,28 @@ export class PlayScene extends Phaser.Scene {
     data: Hotspot;
     slot: string;
     active: boolean;
+    hitArea?: Phaser.Geom.Rectangle;
   }[] = [];
   scenery: Phaser.GameObjects.GameObject[] = [];
   nearby: Hotspot | null = null;
   keyE!: Phaser.Input.Keyboard.Key;
   moveTarget: Phaser.Math.Vector2 | null = null;
+  private facing: number = FACING.down;
 
   constructor() {
     super("play");
+  }
+
+  preload(): void {
+    for (const location of Object.keys(ROOM_ART)) {
+      this.load.image(location, `${ART_PATH}${location}.png`);
+    }
+    for (const texture of [RYOKO_IDLE, RYOKO_WALK]) {
+      this.load.spritesheet(texture, `${ART_PATH}${texture}.png`, {
+        frameWidth: FRAME_SIZE,
+        frameHeight: FRAME_SIZE,
+      });
+    }
   }
 
   create(): void {
@@ -42,11 +117,27 @@ export class PlayScene extends Phaser.Scene {
       right: this.input.keyboard!.addKey("D"),
     };
     this.keyE = this.input.keyboard!.addKey("E");
-    this.makeTextures();
-    this.player = this.physics.add.sprite(GAME_W / 2, GAME_H * 0.8, "player");
+    this.textures.get(RYOKO_IDLE).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    this.textures.get(RYOKO_WALK).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    for (const frame of Object.values(FACING)) {
+      this.anims.create({
+        key: `${RYOKO_WALK}-${frame}`,
+        frames: [
+          { key: RYOKO_WALK, frame },
+          { key: RYOKO_IDLE, frame },
+          { key: RYOKO_WALK, frame: frame + Object.keys(FACING).length },
+          { key: RYOKO_IDLE, frame },
+        ],
+        frameRate: 8,
+        repeat: -1,
+      });
+    }
+    this.player = this.physics.add.sprite(GAME_W / 2, GAME_H * 0.8, RYOKO_IDLE, this.facing)
+      .setOrigin(0.5, FOOT_Y / FRAME_SIZE)
+      .setScale(2)
+      .setDepth(10);
     this.player.setCollideWorldBounds(true);
-    this.player.setCircle(14, 2, 2);
-    this.player.setDepth(10);
+    this.player.setCircle(FOOT_RADIUS, FRAME_SIZE / 2 - FOOT_RADIUS, FOOT_Y - FOOT_RADIUS);
     this.physics.world.setBounds(WALL, WALL, GAME_W - WALL * 2, GAME_H - WALL * 2);
     this.physics.add.collider(this.player, this.walls);
     this.input.on("pointerdown", (p: Phaser.Input.Pointer) => {
@@ -66,6 +157,8 @@ export class PlayScene extends Phaser.Scene {
         this.runtime.tryInteract(hit.data.id);
         return;
       }
+      worldX = hit.sprite.x;
+      worldY = hit.sprite.y;
     }
     this.moveTarget = new Phaser.Math.Vector2(clampX(worldX), clampY(worldY));
   }
@@ -73,6 +166,7 @@ export class PlayScene extends Phaser.Scene {
   rebuild(): void {
     if (!this.player) return;
     this.moveTarget = null;
+    this.showIdle();
     this.clearRoom(true);
     this.layoutRoom(false);
   }
@@ -83,11 +177,12 @@ export class PlayScene extends Phaser.Scene {
     this.layoutRoom(true);
   }
 
-  update(time: number): void {
+  update(): void {
     if (!this.player?.body) return;
     const body = this.player.body as Phaser.Physics.Arcade.Body;
     if (this.runtime.busy) {
       body.setVelocity(0);
+      this.showIdle();
       return;
     }
 
@@ -102,7 +197,6 @@ export class PlayScene extends Phaser.Scene {
       const dist = Math.hypot(dx, dy);
       if (dist <= ARRIVE) {
         this.moveTarget = null;
-        body.setVelocity(0);
       } else {
         vx = dx / dist;
         vy = dy / dist;
@@ -112,9 +206,16 @@ export class PlayScene extends Phaser.Scene {
     const len = Math.hypot(vx, vy);
     if (len) {
       body.setVelocity((vx / len) * SPEED, (vy / len) * SPEED);
-      this.player.y += Math.sin(time / 90) * 0.15;
+      this.facing = Math.abs(vx) > Math.abs(vy)
+        ? (vx < 0 ? FACING.left : FACING.right)
+        : (vy < 0 ? FACING.up : FACING.down);
+      const horizontalBlocked = vx === 0 || (vx < 0 ? body.blocked.left : body.blocked.right);
+      const verticalBlocked = vy === 0 || (vy < 0 ? body.blocked.up : body.blocked.down);
+      if (horizontalBlocked && verticalBlocked) this.showIdle();
+      else this.player.play(`${RYOKO_WALK}-${this.facing}`, true);
     } else {
       body.setVelocity(0);
+      this.showIdle();
     }
 
     let nearest: { spot: Hotspot; d: number } | null = null;
@@ -139,6 +240,13 @@ export class PlayScene extends Phaser.Scene {
     }
   }
 
+  private showIdle(): void {
+    if (this.player.anims.isPlaying) this.player.stop();
+    if (this.player.texture.key !== RYOKO_IDLE || Number(this.player.frame.name) !== this.facing) {
+      this.player.setTexture(RYOKO_IDLE, this.facing);
+    }
+  }
+
   private readKeys(): { vx: number; vy: number } {
     let vx = 0;
     let vy = 0;
@@ -152,6 +260,7 @@ export class PlayScene extends Phaser.Scene {
   private hitHotspot(worldX: number, worldY: number) {
     return (
       this.spots.find((s) => {
+        if (s.hitArea?.contains(worldX, worldY)) return true;
         if (s.sprite.getBounds().contains(worldX, worldY)) return true;
         if (s.label.getBounds().contains(worldX, worldY)) return true;
         return Phaser.Math.Distance.Between(worldX, worldY, s.sprite.x, s.sprite.y) < 42;
@@ -174,39 +283,27 @@ export class PlayScene extends Phaser.Scene {
 
   private layoutRoom(keepPlayer: boolean): void {
     const ctx = this.runtime.sceneContext();
-    const px = this.player.x;
-    const py = this.player.y;
+    const art = this.textures.exists(ctx.locationId) ? ROOM_ART[ctx.locationId] : undefined;
 
     if (!keepPlayer) {
       this.cameras.main.setBackgroundColor(ctx.wall);
-      const floor = this.add.rectangle(GAME_W / 2, GAME_H / 2, GAME_W - WALL * 2, GAME_H - WALL * 2, ctx.floor);
-      floor.setDepth(0);
-      const visualWalls = [
-        this.add.rectangle(GAME_W / 2, WALL / 2, GAME_W, WALL, ctx.wall).setDepth(1),
-        this.add.rectangle(GAME_W / 2, GAME_H - WALL / 2, GAME_W, WALL, ctx.wall).setDepth(1),
-        this.add.rectangle(WALL / 2, GAME_H / 2, WALL, GAME_H, ctx.wall).setDepth(1),
-        this.add.rectangle(GAME_W - WALL / 2, GAME_H / 2, WALL, GAME_H, ctx.wall).setDepth(1),
-      ];
-      this.scenery.push(floor, ...visualWalls);
-
-      const top = this.walls.create(GAME_W / 2, WALL / 2, "wall") as Phaser.Physics.Arcade.Sprite;
-      top.setDisplaySize(GAME_W, WALL).refreshBody().setVisible(false);
-      const bot = this.walls.create(GAME_W / 2, GAME_H - WALL / 2, "wall") as Phaser.Physics.Arcade.Sprite;
-      bot.setDisplaySize(GAME_W, WALL).refreshBody().setVisible(false);
-      const left = this.walls.create(WALL / 2, GAME_H / 2, "wall") as Phaser.Physics.Arcade.Sprite;
-      left.setDisplaySize(WALL, GAME_H).refreshBody().setVisible(false);
-      const right = this.walls.create(GAME_W - WALL / 2, GAME_H / 2, "wall") as Phaser.Physics.Arcade.Sprite;
-      right.setDisplaySize(WALL, GAME_H).refreshBody().setVisible(false);
+      if (art) {
+        this.scenery.push(this.add.image(0, 0, ctx.locationId).setOrigin(0));
+        for (const [x, y, width, height] of art.obstacles) {
+          const obstacle = this.add.zone(x + width / 2, y + height / 2, width, height);
+          this.walls.add(obstacle);
+        }
+      } else {
+        this.scenery.push(this.add.rectangle(
+          GAME_W / 2, GAME_H / 2, GAME_W - WALL * 2, GAME_H - WALL * 2, ctx.floor,
+        ));
+      }
+      this.player.body?.reset(innerX(ctx.spawn.x), innerY(ctx.spawn.y));
     }
 
-    const spawn = ctx.spawn;
-    if (keepPlayer) this.player.setPosition(px, py);
-    else this.player.setPosition(innerX(spawn.x), innerY(spawn.y));
-    this.player.setTint(ctx.playerColor);
-    this.player.setDepth(10);
-
     for (const placed of ctx.placed) {
-      this.drawPlaced(placed, ctx, keepPlayer);
+      if (placed.kind === "prop" && (art || keepPlayer)) continue;
+      this.drawPlaced(placed, ctx.accent, art?.markers[placed.slot]);
     }
 
     this.runtime.ui.setScene(ctx.title, ctx.locationName);
@@ -215,27 +312,23 @@ export class PlayScene extends Phaser.Scene {
 
   private drawPlaced(
     placed: PlacedObject,
-    ctx: { accent: number },
-    keepPlayer: boolean,
+    accent: number,
+    marker?: RoomMarker,
   ): void {
-    const x = innerX(placed.x);
-    const y = innerY(placed.y);
+    const x = marker?.x ?? innerX(placed.x);
+    const y = marker?.y ?? innerY(placed.y);
     const kind = placed.kind;
-    const w = kind === "exit" ? 40 : kind === "npc" ? 54 : kind === "prop" ? 86 : 70;
-    const h = kind === "exit" ? 64 : kind === "npc" ? 48 : kind === "prop" ? 28 : 36;
+    const w = marker ? 8 : kind === "exit" ? 40 : kind === "npc" ? 54 : kind === "prop" ? 86 : 70;
+    const h = marker ? 8 : kind === "exit" ? 64 : kind === "npc" ? 48 : kind === "prop" ? 28 : 36;
     const base =
-      kind === "exit" ? ctx.accent : kind === "npc" ? 0xb08a7a : kind === "prop" ? 0x4a524c : 0x6d7c88;
+      marker ? 0xffe8b5 : kind === "exit" ? accent : kind === "npc" ? 0xb08a7a : kind === "prop" ? 0x4a524c : 0x6d7c88;
     const active = placed.active;
     const fillAlpha = kind === "prop" ? 0.16 : active ? 0.58 : 0.2;
-    const furniture = this.add.rectangle(x, y + 10, w, h, active ? base : 0x3a3a38, fillAlpha);
+    const furniture = this.add.rectangle(x, marker ? y : y + 10, w, h, active ? base : 0x3a3a38, fillAlpha);
     furniture.setStrokeStyle(kind === "prop" ? 1 : 2, active ? 0xf2ead8 : 0x6a6560, active ? 0.35 : 0.2);
     furniture.setDepth(kind === "prop" ? 1 : 2);
 
     if (kind === "prop") {
-      if (keepPlayer) {
-        furniture.destroy();
-        return;
-      }
       const label = this.add
         .text(x, y - 18, placed.label, {
           fontFamily: '"Noto Sans SC","Microsoft YaHei",sans-serif',
@@ -250,14 +343,17 @@ export class PlayScene extends Phaser.Scene {
     }
 
     const label = this.add
-      .text(x, y - 28, placed.label, {
+      .text(x, y - (marker ? 11 : 28), placed.label, {
         fontFamily: '"Noto Sans SC","Microsoft YaHei",sans-serif',
         fontSize: "13px",
-        color: active ? "#f4efe6" : "#8a8478",
+        color: active ? "#f4efe6" : marker ? "#c3b9aa" : "#8a8478",
         align: "center",
+        backgroundColor: marker ? "#302a29" : undefined,
+        padding: marker ? { x: 6, y: 3 } : undefined,
       })
-      .setOrigin(0.5)
-      .setDepth(4);
+      .setOrigin(0.5, marker ? 1 : 0.5)
+      .setDepth(marker ? 11 : 4)
+      .setAlpha(marker && !active ? 0.7 : 1);
     const data: Hotspot =
       placed.hotspot ?? {
         id: placed.slot,
@@ -266,22 +362,8 @@ export class PlayScene extends Phaser.Scene {
         y: placed.y,
         kind,
       };
-    this.spots.push({ sprite: furniture, label, data, slot: placed.slot, active });
-  }
-
-  private makeTextures(): void {
-    if (this.textures.exists("player")) return;
-    const g = this.make.graphics({ x: 0, y: 0 });
-    g.fillStyle(0xffffff);
-    g.fillCircle(16, 16, 14);
-    g.lineStyle(2, 0x2a2420, 0.7);
-    g.strokeCircle(16, 16, 14);
-    g.generateTexture("player", 32, 32);
-    g.clear();
-    g.fillStyle(0xffffff);
-    g.fillRect(0, 0, 8, 8);
-    g.generateTexture("wall", 8, 8);
-    g.destroy();
+    const hitArea = marker?.hitArea && new Phaser.Geom.Rectangle(...marker.hitArea);
+    this.spots.push({ sprite: furniture, label, data, slot: placed.slot, active, hitArea });
   }
 }
 
