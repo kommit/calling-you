@@ -2,81 +2,20 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>只有你听到 — calling you</title>
-    <link rel="stylesheet" href="/src/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101d42" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23132958'/%3E%3Cpath d='M16 2Q16 16 29 16Q16 16 16 30Q16 16 3 16Q16 16 16 2' fill='%23ffdc9a'/%3E%3C/svg%3E"
+    />
+    <title>只有你听到 · Calling You</title>
   </head>
   <body>
-    <div id="app">
-      <section id="title-screen">
-        <p class="eyebrow">乙一</p>
-        <h1>只有你听到</h1>
-        <p class="subtitle">calling you</p>
-        <p class="slice">乙一 · calling you</p>
-        <div class="title-actions">
-          <button id="btn-new" type="button">开始</button>
-          <button id="btn-continue" type="button">继续</button>
-        </div>
-        <p class="title-hint">点击地面移动 · 靠近后点击或按 E 调查 · 空格继续对白</p>
-      </section>
-
-      <section id="game-screen" hidden>
-        <header id="hud">
-          <div>
-            <div id="hud-scene">教室</div>
-            <div id="hud-objective"></div>
-          </div>
-          <div class="hud-right">
-            <span id="hud-hint">WASD 移动 · E 调查</span>
-            <button id="btn-save" type="button">保存</button>
-          </div>
-        </header>
-        <div id="stage">
-          <div id="game-root"></div>
-          <aside id="phone-layer" hidden>
-            <div class="phone-body">
-              <div class="phone-screen">
-                <div id="phone-from">未知来电</div>
-                <div id="phone-tune">Calling You</div>
-                <div id="phone-lag" hidden></div>
-              </div>
-            </div>
-            <p class="phone-caption">脑内</p>
-          </aside>
-          <div id="vn-layer" hidden>
-            <div id="vn-portrait" hidden></div>
-            <div id="vn-main">
-              <div id="vn-speaker" hidden></div>
-              <p id="vn-line"></p>
-              <div id="vn-choices" hidden></div>
-              <div id="vn-toolbar">
-                <button id="btn-source" type="button" disabled>原文</button>
-                <span id="vn-continue">点击 / 空格 继续</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <aside id="source-panel" hidden>
-        <header>
-          <strong>原文</strong>
-          <button id="btn-source-close" type="button">关闭</button>
-        </header>
-        <p id="source-body"></p>
-      </aside>
-
-      <section id="ending-layer" hidden>
-        <p class="eyebrow" id="ending-kicker">结局</p>
-        <h2 id="ending-title"></h2>
-        <p id="ending-text"></p>
-        <div class="title-actions">
-          <button id="btn-ending-checkpoint" type="button">读取检查点</button>
-          <button id="btn-ending-restart" type="button">从头开始</button>
-          <button id="btn-ending-title" type="button">返回标题</button>
-        </div>
-      </section>
-    </div>
-    <script type="module" src="/src/main.ts"></script>
+    <div id="scenery" aria-hidden="true"></div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <main id="app"></main>
+    <dialog></dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/src/winter/main.ts"></script>
   </body>
 </html>

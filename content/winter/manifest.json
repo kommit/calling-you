@@ -1,0 +1,347 @@
+{
+  "direction": "Winter dusk, warm rim light and cool shadow. Full-bleed 2D static scenes, CSS cover with portrait focal adjustments, linear filtering. Native title 1672x941, story illustrations sliced at source resolution. Screen overlay particles, no collision.",
+  "images": [
+    {
+      "path": "public/winter/boy.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 681,
+      "height": 365,
+      "bytes": 125882,
+      "color_count": ">65535",
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        681,
+        365
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/bus.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 681,
+      "height": 375,
+      "bytes": 121040,
+      "color_count": ">65535",
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        681,
+        375
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/class.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 681,
+      "height": 376,
+      "bytes": 104904,
+      "color_count": 51145,
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        681,
+        376
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/cover.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 1672,
+      "height": 941,
+      "bytes": 402708,
+      "color_count": ">65535",
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/flight.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 681,
+      "height": 365,
+      "bytes": 100598,
+      "color_count": 50505,
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        681,
+        365
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/hall.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 681,
+      "height": 366,
+      "bytes": 87128,
+      "color_count": 25889,
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        681,
+        366
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/kitchen.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 681,
+      "height": 396,
+      "bytes": 126966,
+      "color_count": 54947,
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        681,
+        396
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/library.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 681,
+      "height": 376,
+      "bytes": 121850,
+      "color_count": 63406,
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        681,
+        376
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/room.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 681,
+      "height": 375,
+      "bytes": 102744,
+      "color_count": 47851,
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        681,
+        375
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/snow.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 681,
+      "height": 396,
+      "bytes": 159118,
+      "color_count": ">65535",
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        681,
+        396
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/stop.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 681,
+      "height": 366,
+      "bytes": 117624,
+      "color_count": 56448,
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        681,
+        366
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/store.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 681,
+      "height": 376,
+      "bytes": 144052,
+      "color_count": ">65535",
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        681,
+        376
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/street.webp",
+      "format": "WEBP",
+      "mode": "RGB",
+      "width": 681,
+      "height": 376,
+      "bytes": 146988,
+      "color_count": ">65535",
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        681,
+        376
+      ],
+      "problems": [],
+      "source": "OpenAI ImageGen, see prompts.md",
+      "license": "AI-generated for this personal game project",
+      "technical_checks_passed": true
+    }
+  ],
+  "music": [
+    {
+      "path": "public/winter/first.mp3",
+      "seconds": 82.549841,
+      "source": "Original composition in scripts/score.py rendered using FluidSynth and FluidR3 GM",
+      "license": "Original game score, instrument notice in public/winter/FluidR3.txt",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/late.mp3",
+      "seconds": 96.024671,
+      "source": "Original composition in scripts/score.py rendered using FluidSynth and FluidR3 GM",
+      "license": "Original game score, instrument notice in public/winter/FluidR3.txt",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/near.mp3",
+      "seconds": 67.356735,
+      "source": "Original composition in scripts/score.py rendered using FluidSynth and FluidR3 GM",
+      "license": "Original game score, instrument notice in public/winter/FluidR3.txt",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/sky.mp3",
+      "seconds": 75.6361,
+      "source": "Original composition in scripts/score.py rendered using FluidSynth and FluidR3 GM",
+      "license": "Original game score, instrument notice in public/winter/FluidR3.txt",
+      "technical_checks_passed": true
+    },
+    {
+      "path": "public/winter/tape.mp3",
+      "seconds": 85.170794,
+      "source": "Original composition in scripts/score.py rendered using FluidSynth and FluidR3 GM",
+      "license": "Original game score, instrument notice in public/winter/FluidR3.txt",
+      "technical_checks_passed": true
+    }
+  ],
+  "font": {
+    "path": "public/winter/serif.woff2",
+    "source": "Noto Serif CJK SC Regular, fontTools subset",
+    "license": "SIL OFL 1.1, public/winter/OFL.txt",
+    "technical_checks_passed": true
+  }
+}

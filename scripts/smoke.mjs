@@ -2,7 +2,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
-const BASE = process.env.SMOKE_URL ?? "http://127.0.0.1:5173/";
+const BASE = process.env.SMOKE_URL ?? "http://127.0.0.1:5173/prototype.html";
 const shotPath = join(dirname(fileURLToPath(import.meta.url)), "..", "tmp-smoke.png");
 
 const browser = await puppeteer.launch({
