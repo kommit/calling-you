@@ -4,7 +4,7 @@ import scenes, { chapters, art, cues, type Cue, type Art } from "./story";
 import * as sound from "./sound";
 import { showArt, animate } from "./visual";
 import { endings, fresh, save, snapshot, persist, substitute, type Run, type Ending } from "./state";
-import { btn, tool, number, heading, title, finale, hud, dialogue, interaction } from "./view";
+import { btn, tool, number, heading, title, finale, hud, dialogue, interaction, speakerRole } from "./view";
 import { icon } from "./icons";
 
 const root = document.querySelector<HTMLElement>("#app")!;
@@ -133,8 +133,26 @@ function panel(name: string) {
       <p class="note">个人游戏改编。包含交通事故与离别情节。部分对话、录音内容和两个支线结局为游戏原创。</p>`,
       );
     case "history": {
-      const entries = [...run.history, lineText().replaceAll("\n", "")];
-      show(name, "对白回顾", entries.map((t) => "<p>" + html(t) + "</p>").join(""));
+      const entries = [...run.history, lineText().replaceAll("\n", "")].filter(Boolean);
+      let revealed = false;
+      const items = entries
+        .map((t) => {
+          if (t.startsWith("› ")) {
+            if (t.includes("我叫由美")) revealed = true;
+            return '<p class="log-entry" data-role="choice">' + html(t) + "</p>";
+          }
+          const hasSpeaker = t.includes("｜");
+          const [speaker, body] = hasSpeaker ? t.split("｜") : ["凉子 · 独白", t];
+          const role = speakerRole(t, speaker, revealed);
+          if (!hasSpeaker) return `<p class="log-entry" data-role="${role}">${html(body)}</p>`;
+          const spoken = !(speaker === "女声" && body.includes("尚未有用户登记"));
+          const quote = spoken
+            ? "「" + body.replaceAll("「", "『").replaceAll("」", "』") + "」"
+            : body;
+          return `<p class="log-entry" data-role="${role}"><span class="log-speaker">${html(speaker)}</span>${html(quote)}</p>`;
+        })
+        .join("");
+      show(name, "对白回顾", items);
       const pane = modal.querySelector(".scroll")!;
       pane.scrollTop = pane.scrollHeight;
       return;

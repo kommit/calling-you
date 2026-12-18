@@ -39,7 +39,7 @@ export function hud(run: Run) {
   return `<header><div class="location"><small>CH. ${number(s.chapter)}</small>${s.loc}<em>${chapters[s.chapter - 1]}</em></div>${clock}
     <aside>${tool("sound", save.muted ? "mute" : "sound", save.muted ? "开启声音" : "静音")}${tool("menu", "menu", "暂停菜单")}</aside></header>`;
 }
-function speakerRole(text: string, speaker: string, revealed: boolean) {
+export function speakerRole(text: string, speaker: string, revealed: boolean) {
   if (!text.includes("｜")) return "mono";
   if (speaker.includes("脑海")) return "mind";
   if (speaker === "男生" || speaker.startsWith("真也")) return "shinya";

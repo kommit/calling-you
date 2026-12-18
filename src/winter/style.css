@@ -722,6 +722,44 @@ dialog::backdrop {
 .scroll p + p {
   margin-top: 1em;
 }
+.log-entry {
+  padding-left: 0.75em;
+  border-left: 2px solid var(--log-border, transparent);
+  color: var(--log-text, var(--paper));
+}
+.log-speaker {
+  color: var(--log-accent, var(--cream));
+  margin-right: 0.45em;
+  letter-spacing: 0.12em;
+}
+.log-entry[data-role="mono"] {
+  --log-border: #d8bec640;
+  --log-text: #d8bec6;
+}
+.log-entry[data-role="ryoko"] {
+  --log-accent: #ffb2c8;
+  --log-border: #ffb2c870;
+  --log-text: #ffdce7;
+}
+.log-entry[data-role="shinya"] {
+  --log-accent: #74beff;
+  --log-border: #74beff70;
+  --log-text: #cfe9ff;
+}
+.log-entry[data-role="mind"] {
+  --log-accent: #c4e6ff;
+  --log-border: #c4e6ff70;
+  --log-text: #e6f5ff;
+}
+.log-entry[data-role="other"] {
+  --log-accent: #bcc4cf;
+  --log-border: #bcc4cf55;
+  --log-text: #cfd5de;
+}
+.log-entry[data-role="choice"] {
+  --log-border: #ffe3b366;
+  --log-text: var(--cream);
+}
 .scroll h3 {
   margin-top: 22px;
   color: var(--cream);
