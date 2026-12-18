@@ -86,10 +86,17 @@ try {
     await actions("source");
     await has("卡拉");
     await actions("close", "menu", "slots", "write:1", "close");
-    await actions("next", "next", "find:1", "next");
+    await actions("next");
+    await has("没唱过卡拉 OK");
+    await actions("next");
+    await has("连自己都觉得罕见");
+    await actions("next", "next", "next", "find:1", "next", "next");
     await has("1 / 3");
     await actions("menu", "slots", "load:1", "confirm");
     await has("没有手机");
+    await page.keyboard.press("Space");
+    await has("没唱过卡拉 OK");
+    await page.keyboard.press("Space");
     await page.keyboard.press("Space");
     await has("窗外");
     await actions("history");
@@ -106,7 +113,7 @@ try {
       done = false,
       readback = false;
     const seen = new Set();
-    for (let i = 0; i < 600; i++) {
+    for (let i = 0; i < 1600; i++) {
       if (process.env.PHYSICAL) {
         await page.evaluate(() => {
           for (const b of document.querySelectorAll("main button:enabled")) {

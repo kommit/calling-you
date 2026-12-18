@@ -18,6 +18,8 @@ let run = fresh(),
   typing = 0;
 let previousFrame = "",
   line = "",
+  chunks: string[] = [],
+  chunkIndex = 0,
   modalName = "",
   pending = () => {},
   review: Cue | undefined,
@@ -131,7 +133,7 @@ function panel(name: string) {
       <p class="note">个人游戏改编。包含交通事故与离别情节。部分对话、录音内容和两个支线结局为游戏原创。</p>`,
       );
     case "history": {
-      const entries = [...run.history, lineText()];
+      const entries = [...run.history, lineText().replaceAll("\n", "")];
       show(name, "对白回顾", entries.map((t) => "<p>" + html(t) + "</p>").join(""));
       const pane = modal.querySelector(".scroll")!;
       pane.scrollTop = pane.scrollHeight;
@@ -243,18 +245,66 @@ function schedule() {
     autoTimer = window.setTimeout(next, Math.max(1500, 850 + line.length * 100));
   }
 }
+function scrollText() {
+  const box = root.querySelector<HTMLElement>(".dialogue p");
+  if (box) box.scrollTop = box.scrollHeight;
+}
 function reveal() {
   clearInterval(typing);
   typing = 0;
   const target = document.querySelector("#line");
   if (target) target.textContent = line;
+  scrollText();
   schedule();
 }
-function drawText() {
-  const t = lineText();
-  root.insertAdjacentHTML("beforeend", dialogue(t, auto));
-  line = t.split("｜").pop()!;
-  const el = root.querySelector("#line")!;
+function splitLines(body: string) {
+  if (body.includes("\n"))
+    return body
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
+  const raw: string[] = [];
+  let buf = "",
+    quote = 0;
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    buf += ch;
+    if (ch === "「" || ch === "“") quote++;
+    else if ((ch === "」" || ch === "”") && quote > 0) quote--;
+    if (quote === 0 && "。！？".includes(ch)) {
+      while (i + 1 < body.length && "。！？」”".includes(body[i + 1])) buf += body[++i];
+      raw.push(buf.trim());
+      buf = "";
+    }
+  }
+  if (buf.trim()) raw.push(buf.trim());
+  const merged: string[] = [];
+  for (const part of raw) {
+    if (merged.length && merged[merged.length - 1].length <= 4) merged[merged.length - 1] += part;
+    else merged.push(part);
+  }
+  return merged.length ? merged : [body];
+}
+function startChunk(index: number) {
+  clearInterval(typing);
+  typing = 0;
+  clearTimeout(autoTimer);
+  chunkIndex = index;
+  line = chunks[index] || "";
+  const prev = root.querySelector("#lines");
+  const el = root.querySelector("#line");
+  if (!el) return;
+  if (prev) {
+    prev.innerHTML = "";
+    for (const done of chunks.slice(0, index)) {
+      const span = document.createElement("span");
+      span.className = "done-line";
+      span.textContent = done;
+      prev.append(span);
+    }
+  }
+  el.textContent = "";
+  scrollText();
   if (!save.speed) {
     reveal();
     return;
@@ -262,8 +312,17 @@ function drawText() {
   let i = 0;
   typing = window.setInterval(() => {
     el.textContent = line.slice(0, ++i);
+    scrollText();
     if (i >= line.length) reveal();
   }, save.speed);
+}
+function drawText() {
+  const t = lineText();
+  root.insertAdjacentHTML("beforeend", dialogue(t, auto, scene().art === "kitchen"));
+  const spoken = t.includes("｜") && !(t.startsWith("女声｜") && t.includes("尚未有用户登记"));
+  chunks = splitLines(t.split("｜").pop()!);
+  if (spoken) chunks = chunks.map((s) => "「" + s.replaceAll("「", "『").replaceAll("」", "』") + "」");
+  startChunk(0);
 }
 function render() {
   const frame = home ? "home" : run.scene + "-" + run.step + "-" + run.queue.length;
@@ -272,6 +331,8 @@ function render() {
   clearInterval(typing);
   typing = 0;
   line = "";
+  chunks = [];
+  chunkIndex = 0;
   clearTimeout(autoTimer);
   sound.stopRing();
   document.body.classList.toggle("home", home);
@@ -341,7 +402,12 @@ function next() {
     reveal();
     return;
   }
-  run.history.push(lineText());
+  if (chunkIndex + 1 < chunks.length) {
+    sound.effect("page");
+    startChunk(chunkIndex + 1);
+    return;
+  }
+  run.history.push(lineText().replaceAll("\n", ""));
   sound.effect("page");
   if (run.queue.length) {
     run.queue.shift();

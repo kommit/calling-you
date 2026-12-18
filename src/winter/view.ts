@@ -39,10 +39,18 @@ export function hud(run: Run) {
   return `<header><div class="location"><small>CH. ${number(s.chapter)}</small>${s.loc}<em>${chapters[s.chapter - 1]}</em></div>${clock}
     <aside>${tool("sound", save.muted ? "mute" : "sound", save.muted ? "开启声音" : "静音")}${tool("menu", "menu", "暂停菜单")}</aside></header>`;
 }
-export function dialogue(text: string, auto: boolean) {
+function speakerRole(text: string, speaker: string, revealed: boolean) {
+  if (!text.includes("｜")) return "mono";
+  if (speaker.includes("脑海")) return "mind";
+  if (speaker === "男生" || speaker.startsWith("真也")) return "shinya";
+  if (speaker === "凉子" || speaker === "录音里的我" || (revealed && speaker === "由美")) return "ryoko";
+  return "other";
+}
+export function dialogue(text: string, auto: boolean, revealed = false) {
   const [speaker] = text.includes("｜") ? text.split("｜") : ["凉子 · 独白", text];
+  const role = speakerRole(text, speaker, revealed);
   return `<button data-do="next" class="advance" aria-label="继续对白"></button>
-    <section class="dialogue"><h3>${speaker} ${wave}</h3><p aria-live="polite"><span id="line"></span><i class="marker"></i></p>
+    <section class="dialogue" data-role="${role}"><h3>${speaker} ${wave}</h3><p data-do="next" aria-live="polite"><span id="lines"></span><span id="line"></span><i class="marker"></i></p>
     <div class="linebar">${btn("history", icon("clock") + "回顾")}${btn("source", icon("book") + "原文")}
     ${btn("auto", icon(auto ? "pause" : "play") + (auto ? "停止" : "自动"))} ${btn("next", "继续 " + icon("next"))}</div></section>`;
 }
