@@ -13,7 +13,8 @@ let fade = 0,
 export const tones = ["初雪", "星光", "薄暮"];
 let volume = 0.7,
   effects = 0.6,
-  mute = false;
+  mute = false,
+  ducked = false;
 
 export function unlock() {
   if (!window.AudioContext) return;
@@ -32,8 +33,14 @@ export function mix(v: number, e: number, m: boolean) {
   effects = e;
   mute = m;
   if (!ctx) return;
-  music.gain.setTargetAtTime(m ? 0 : v, ctx.currentTime, 0.06);
+  music.gain.setTargetAtTime(m ? 0 : v * (ducked ? 0.25 : 1), ctx.currentTime, 0.06);
   fx.gain.setTargetAtTime(m ? 0 : e, ctx.currentTime, 0.03);
+}
+export function duck(active: boolean) {
+  if (ducked === active) return;
+  ducked = active;
+  if (!ctx) return;
+  music.gain.setTargetAtTime(mute ? 0 : volume * (ducked ? 0.25 : 1), ctx.currentTime, 0.25);
 }
 export async function score(cue: Cue) {
   if (!ctx || cue === current) return;
@@ -142,14 +149,15 @@ export function preview(tone: number) {
     setTimeout(() => {
       if (v !== ringVersion) return;
       const h = 440 * 2 ** ((p - 69) / 12);
-      note(h, 0, 0.99, 0.125);
-      note(h * 2.004, 0, 0.51, 0.035);
-      note(h / 2, 0.08, 1.12, 0.05);
+      note(h, 0, 0.99, 0.48);
+      note(h * 2.004, 0, 0.51, 0.14);
+      note(h / 2, 0.08, 1.12, 0.2);
     }, i * 240),
   );
 }
 export function ring(tone: number) {
   stopRing();
+  duck(true);
   preview(tone);
   ringTimer = window.setInterval(() => preview(tone), 3500);
 }

@@ -67,11 +67,15 @@ function close() {
     review = undefined;
     void sound.score(music());
   }
-  if (!home && !run.ending && event().kind === "ring") sound.ring(run.tone);
+  if (!home && !run.ending && !lineText()) {
+    if (event().kind === "ring") sound.ring(run.tone);
+    else if (event().kind === "tone") sound.duck(true);
+  }
   schedule();
 }
 function show(name: string, label: string, content: string) {
   sound.stopRing();
+  sound.duck(false);
   clearTimeout(autoTimer);
   modalName = name;
   modal.innerHTML = `<div class="bar"><h2>${label}</h2>${tool("close", "close", "关闭")}</div><div class="scroll">${content}</div>`;
@@ -371,6 +375,7 @@ function render() {
   showArt(home ? "cover" : scene().art);
   void sound.score(music());
   if (home) {
+    sound.duck(false);
     root.innerHTML = title();
     focusFirst(root);
     return;
@@ -385,12 +390,14 @@ function render() {
   }
   checkpoint();
   if (run.ending) {
+    sound.duck(false);
     root.innerHTML = finale(run);
     focusFirst(root);
     return;
   }
   root.innerHTML = hud(run);
   if (lineText()) {
+    sound.duck(false);
     drawText();
     if (!run.queue.length && e.kind === "line" && e.effect) {
       sound.effect(e.effect);
@@ -401,6 +408,7 @@ function render() {
     auto = false;
     root.insertAdjacentHTML("beforeend", interaction(e, run));
     if (e.kind === "ring") sound.ring(run.tone);
+    else sound.duck(e.kind === "tone");
   }
   if (line) focusFirst(root);
   else if (e.kind === "ring")
