@@ -57,6 +57,10 @@ function checkpoint() {
   store();
 }
 function close() {
+  if (modalName === "notice") {
+    save.noticed = true;
+    store();
+  }
   modal.close();
   modalName = "";
   if (review) {
@@ -123,6 +127,15 @@ function panel(name: string) {
       );
     case "settings":
       return show(name, "游戏设置", settings());
+    case "notice":
+      return show(
+        name,
+        "声明与须知",
+        `<p>本项目为个人非营利性技术研究与学习交流作品，仅限个人研究与学习使用，严禁用于任何商业用途。</p>
+      <p>原作小说《只有你听到》（Calling You）之剧情、角色及原作内容著作权均归原作者<strong>乙一</strong>及相关版权方所有。</p>
+      <p class="note">本互动小说在原作基础上改编，部分对话、交互桥段、录音内容与分支结局为游戏改编原创；插画、配乐、音色（FluidR3 GM）与字体（思源宋体）仅用于本项目演示与学习。</p>
+      <p class="note">内容提示：故事包含交通事故与离别情节。</p>` + btn("close", "我已了解", "solid"),
+      );
     case "credits":
       return show(
         name,
@@ -499,6 +512,7 @@ function invoke(action: string) {
     sound.effect(["submit", "answer", "new", "continue", "confirm"].includes(id) ? "connect" : "tick");
   if (
     [
+      "notice",
       "credits",
       "memories",
       "settings",
@@ -702,3 +716,4 @@ addEventListener("gamepadconnected", () => {
 addEventListener("gamepaddisconnected", () => document.body.classList.remove("padmode"));
 apply();
 render();
+if (!save.noticed) panel("notice");

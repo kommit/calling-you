@@ -40,6 +40,7 @@ type Save = {
   motion: boolean;
   speed: number;
   font: number;
+  noticed: boolean;
 };
 const storageKey = "calling-you:winter:1";
 const defaults: Save = {
@@ -53,6 +54,7 @@ const defaults: Save = {
   motion: !matchMedia("(prefers-reduced-motion: reduce)").matches,
   speed: 32,
   font: 100,
+  noticed: false,
 };
 function load(): Save {
   try {

@@ -42,6 +42,9 @@ try {
   await size(...(process.env.SIZE || "1440x900").split("x").map(Number));
   await page.goto(url, { waitUntil: "networkidle0" });
   await page.evaluate(() => document.fonts.ready);
+  if (await page.evaluate(() => document.querySelector("dialog")?.open)) {
+    await click("close");
+  }
   if (process.env.CAPTURE) {
     await shot("desk");
     await size(2560, 1080);
